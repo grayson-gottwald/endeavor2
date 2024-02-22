@@ -1,0 +1,77 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine.InputSystem;
+using UnityEngine;
+
+public class PlayerController : MonoBehaviour
+{
+    public SurfaceEffector2D effect;
+    private Attractable grounded;
+    private PlayerControls input;
+    private Vector2 move;
+    public Rigidbody2D rb;
+    InputAction Jump;
+    
+    
+
+
+    // Start is called before the first frame update
+    private void OnEnable() {
+        
+    }
+    private void OnDisable() {
+        
+    }
+    void Start()
+    {
+       input=new PlayerControls();
+       grounded =GetComponent<Attractable>();
+       
+       
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+    private void OnJump(){
+        //Debug.Log("jump");
+        if( grounded.grounded==true){
+            rb.AddForce(RotateVector2(Vector2.up*5), ForceMode2D.Impulse);
+            Debug.Log("jump");
+        }
+        
+    }
+    private void OnMove(InputValue inputValue){
+        float di = inputValue.Get<Vector2>().x;
+        if (grounded.grounded==true){
+            effect= grounded.currentAttractor.GetComponent<SurfaceEffector2D>();
+            effect.speed=di;
+        }else{
+            rb.velocity=inputValue.Get<Vector2>();
+        }
+            
+    } 
+    public Vector2 RotateVector2(Vector2 vectorToRotate)
+    {
+        // Get the current rotation of the Rigidbody
+        float currentRotation = rb.rotation;
+
+        // Convert the rotation to radians
+        float radians = currentRotation * Mathf.Deg2Rad;
+
+        // Calculate the sine and cosine of the rotation angle
+        float cosTheta = Mathf.Cos(radians);
+        float sinTheta = Mathf.Sin(radians);
+
+        // Apply rotation to the vector using 2D rotation matrix
+        float x = vectorToRotate.x * cosTheta - vectorToRotate.y * sinTheta;
+        float y = vectorToRotate.x * sinTheta + vectorToRotate.y * cosTheta;
+
+        // Return the rotated vector
+        return new Vector2(x, y);
+    }
+    
+    
+}
