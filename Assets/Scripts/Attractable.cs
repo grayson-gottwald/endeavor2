@@ -7,6 +7,7 @@ public class Attractable : MonoBehaviour
 {
     private Vector2 surfaceNormal;
     public Vector2 gravity;
+    public bool hasRotated=false;
     private bool rotateToCenter=true;
     public Vector2 gravityDirection;
     public Vector2 rotatePoint;
@@ -66,13 +67,26 @@ public class Attractable : MonoBehaviour
         }
     }
     void RotateToCenter(){
-            if (currentAttractor!=null){
-                //mrigidbody.velocity=Vector2.zero;
-                RaycastHit2D hit2D;
-                hit2D =Physics2D.Raycast(currentAttractor.transform.position, gravityDirection, 0,5);
-                surfaceNormal=hit2D.normal;
-                Quaternion surfaceRotation=Quaternion.FromToRotation(transform.up,surfaceNormal)*transform.rotation;
+            if (currentAttractor != null && !hasRotated) // Check if rotation is allowed
+            {
+        // Perform a raycast to get the surface normal
+                RaycastHit2D hit2D = Physics2D.Raycast(currentAttractor.transform.position, gravityDirection, 0, 5);
+                surfaceNormal = hit2D.normal;
+
+                // Calculate surface rotation based on surface normal
+                Quaternion surfaceRotation = Quaternion.FromToRotation(transform.up, surfaceNormal) * transform.rotation;
+
+                // Apply the calculated surface rotation to the object
                 transform.rotation = surfaceRotation;
+
+                // Set the flag to indicate rotation has been performed
+                hasRotated = true;
             }
-        }
+    }
+    private void LateUpdate()
+    {
+    // Reset the rotation flag at the end of each frame
+        hasRotated = false;
+    }
+
 }
