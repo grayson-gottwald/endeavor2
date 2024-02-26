@@ -24,54 +24,142 @@ public partial class @PlayerControls : IInputActionCollection2, IDisposable
     ""name"": ""PlayerControls"",
     ""maps"": [
         {
-            ""name"": ""Playermove"",
-            ""id"": ""ff635152-7ff7-4b32-a0bd-7b72a70234c4"",
+            ""name"": ""basic"",
+            ""id"": ""05b181fb-1c6e-4490-8f0a-8c02613f9aa9"",
             ""actions"": [
                 {
-                    ""name"": ""Jump"",
-                    ""type"": ""Button"",
-                    ""id"": ""9f9c1fc9-e976-4818-ae71-8fb7681db751"",
-                    ""expectedControlType"": ""Button"",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
-                },
-                {
-                    ""name"": ""Move"",
+                    ""name"": ""move"",
                     ""type"": ""Value"",
-                    ""id"": ""c1b866d2-fe9a-4d58-ae3a-ec43c0151b4e"",
+                    ""id"": ""7b3d46b5-2fcf-4383-bd14-56b30a95fed8"",
                     ""expectedControlType"": ""Vector2"",
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""Jump"",
+                    ""type"": ""Button"",
+                    ""id"": ""42d8f222-2c9b-4adf-a8aa-13ae15c66a32"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
                 {
-                    ""name"": """",
-                    ""id"": ""22db0372-de30-448e-8e23-ec6a1812da99"",
-                    ""path"": ""<Gamepad>/buttonSouth"",
+                    ""name"": ""2D Vector"",
+                    ""id"": ""815e5c50-9f9f-46c4-80d8-0b896a6f231c"",
+                    ""path"": ""2DVector"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""Jump"",
-                    ""isComposite"": false,
+                    ""action"": ""move"",
+                    ""isComposite"": true,
                     ""isPartOfComposite"": false
                 },
                 {
-                    ""name"": """",
-                    ""id"": ""4fe55fa8-f753-428f-93d5-e2c524e1718d"",
-                    ""path"": ""<XInputController>/buttonSouth"",
+                    ""name"": ""up"",
+                    ""id"": ""a6c7c6eb-20c8-4ec4-8f4e-c3982c5e2ef9"",
+                    ""path"": ""<Gamepad>/leftStick/up"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""Jump"",
+                    ""action"": ""move"",
                     ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""down"",
+                    ""id"": ""b8df57e2-fa4d-4860-95d0-bac29db123da"",
+                    ""path"": ""<Gamepad>/leftStick/down"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""left"",
+                    ""id"": ""ed7a5a5b-aec8-4881-95c6-0377d49020d0"",
+                    ""path"": ""<Gamepad>/leftStick/left"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""right"",
+                    ""id"": ""4291fe64-4198-4d17-8905-4677cd1fa708"",
+                    ""path"": ""<Gamepad>/leftStick/right"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""2D Vector"",
+                    ""id"": ""746c904c-f482-4989-a320-6c0d665f9450"",
+                    ""path"": ""2DVector"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""move"",
+                    ""isComposite"": true,
                     ""isPartOfComposite"": false
                 },
                 {
+                    ""name"": ""up"",
+                    ""id"": ""426bb4f8-dfc8-4b5c-b176-c77858cafcd8"",
+                    ""path"": ""<Keyboard>/w"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""down"",
+                    ""id"": ""b23372d7-bdff-4108-b4a0-360429c931e6"",
+                    ""path"": ""<Keyboard>/s"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""left"",
+                    ""id"": ""53ee1ab2-ec32-472b-b7e4-3e949506a2b9"",
+                    ""path"": ""<Keyboard>/a"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""right"",
+                    ""id"": ""1a747456-1781-45c6-9810-b6591c643fe4"",
+                    ""path"": ""<Keyboard>/d"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
                     ""name"": """",
-                    ""id"": ""6e26b142-c411-4024-a23a-6351c9ea043d"",
+                    ""id"": ""7ffc00c1-6856-4e51-960c-9e05939c6b29"",
                     ""path"": ""<Keyboard>/space"",
                     ""interactions"": """",
                     ""processors"": """",
@@ -81,69 +169,25 @@ public partial class @PlayerControls : IInputActionCollection2, IDisposable
                     ""isPartOfComposite"": false
                 },
                 {
-                    ""name"": ""left"",
-                    ""id"": ""5dd5a80d-0d47-469a-b919-eb2ca634194f"",
-                    ""path"": ""2DVector"",
+                    ""name"": """",
+                    ""id"": ""a5b16c0e-e59f-47ce-83b9-0a8f7dccc744"",
+                    ""path"": ""<Gamepad>/buttonSouth"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""Move"",
-                    ""isComposite"": true,
+                    ""action"": ""Jump"",
+                    ""isComposite"": false,
                     ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": ""up"",
-                    ""id"": ""8706b64b-c54e-49f9-b959-9e89cddca7e8"",
-                    ""path"": ""<Gamepad>/leftStick/up"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Move"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": true
-                },
-                {
-                    ""name"": ""down"",
-                    ""id"": ""ab94d16a-0a9e-4929-8bc4-4e0076aa823e"",
-                    ""path"": ""<Gamepad>/leftStick/down"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Move"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": true
-                },
-                {
-                    ""name"": ""left"",
-                    ""id"": ""b1bbaf08-72aa-48f9-a334-d74d47a53790"",
-                    ""path"": ""<Gamepad>/leftStick/left"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Move"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": true
-                },
-                {
-                    ""name"": ""right"",
-                    ""id"": ""0f0bcc24-85cc-48e4-ba92-8dc1534d9ac1"",
-                    ""path"": ""<Gamepad>/leftStick/right"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Move"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": true
                 }
             ]
         }
     ],
     ""controlSchemes"": []
 }");
-        // Playermove
-        m_Playermove = asset.FindActionMap("Playermove", throwIfNotFound: true);
-        m_Playermove_Jump = m_Playermove.FindAction("Jump", throwIfNotFound: true);
-        m_Playermove_Move = m_Playermove.FindAction("Move", throwIfNotFound: true);
+        // basic
+        m_basic = asset.FindActionMap("basic", throwIfNotFound: true);
+        m_basic_move = m_basic.FindAction("move", throwIfNotFound: true);
+        m_basic_Jump = m_basic.FindAction("Jump", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -200,49 +244,49 @@ public partial class @PlayerControls : IInputActionCollection2, IDisposable
         return asset.FindBinding(bindingMask, out action);
     }
 
-    // Playermove
-    private readonly InputActionMap m_Playermove;
-    private IPlayermoveActions m_PlayermoveActionsCallbackInterface;
-    private readonly InputAction m_Playermove_Jump;
-    private readonly InputAction m_Playermove_Move;
-    public struct PlayermoveActions
+    // basic
+    private readonly InputActionMap m_basic;
+    private IBasicActions m_BasicActionsCallbackInterface;
+    private readonly InputAction m_basic_move;
+    private readonly InputAction m_basic_Jump;
+    public struct BasicActions
     {
         private @PlayerControls m_Wrapper;
-        public PlayermoveActions(@PlayerControls wrapper) { m_Wrapper = wrapper; }
-        public InputAction @Jump => m_Wrapper.m_Playermove_Jump;
-        public InputAction @Move => m_Wrapper.m_Playermove_Move;
-        public InputActionMap Get() { return m_Wrapper.m_Playermove; }
+        public BasicActions(@PlayerControls wrapper) { m_Wrapper = wrapper; }
+        public InputAction @move => m_Wrapper.m_basic_move;
+        public InputAction @Jump => m_Wrapper.m_basic_Jump;
+        public InputActionMap Get() { return m_Wrapper.m_basic; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
         public bool enabled => Get().enabled;
-        public static implicit operator InputActionMap(PlayermoveActions set) { return set.Get(); }
-        public void SetCallbacks(IPlayermoveActions instance)
+        public static implicit operator InputActionMap(BasicActions set) { return set.Get(); }
+        public void SetCallbacks(IBasicActions instance)
         {
-            if (m_Wrapper.m_PlayermoveActionsCallbackInterface != null)
+            if (m_Wrapper.m_BasicActionsCallbackInterface != null)
             {
-                @Jump.started -= m_Wrapper.m_PlayermoveActionsCallbackInterface.OnJump;
-                @Jump.performed -= m_Wrapper.m_PlayermoveActionsCallbackInterface.OnJump;
-                @Jump.canceled -= m_Wrapper.m_PlayermoveActionsCallbackInterface.OnJump;
-                @Move.started -= m_Wrapper.m_PlayermoveActionsCallbackInterface.OnMove;
-                @Move.performed -= m_Wrapper.m_PlayermoveActionsCallbackInterface.OnMove;
-                @Move.canceled -= m_Wrapper.m_PlayermoveActionsCallbackInterface.OnMove;
+                @move.started -= m_Wrapper.m_BasicActionsCallbackInterface.OnMove;
+                @move.performed -= m_Wrapper.m_BasicActionsCallbackInterface.OnMove;
+                @move.canceled -= m_Wrapper.m_BasicActionsCallbackInterface.OnMove;
+                @Jump.started -= m_Wrapper.m_BasicActionsCallbackInterface.OnJump;
+                @Jump.performed -= m_Wrapper.m_BasicActionsCallbackInterface.OnJump;
+                @Jump.canceled -= m_Wrapper.m_BasicActionsCallbackInterface.OnJump;
             }
-            m_Wrapper.m_PlayermoveActionsCallbackInterface = instance;
+            m_Wrapper.m_BasicActionsCallbackInterface = instance;
             if (instance != null)
             {
+                @move.started += instance.OnMove;
+                @move.performed += instance.OnMove;
+                @move.canceled += instance.OnMove;
                 @Jump.started += instance.OnJump;
                 @Jump.performed += instance.OnJump;
                 @Jump.canceled += instance.OnJump;
-                @Move.started += instance.OnMove;
-                @Move.performed += instance.OnMove;
-                @Move.canceled += instance.OnMove;
             }
         }
     }
-    public PlayermoveActions @Playermove => new PlayermoveActions(this);
-    public interface IPlayermoveActions
+    public BasicActions @basic => new BasicActions(this);
+    public interface IBasicActions
     {
-        void OnJump(InputAction.CallbackContext context);
         void OnMove(InputAction.CallbackContext context);
+        void OnJump(InputAction.CallbackContext context);
     }
 }

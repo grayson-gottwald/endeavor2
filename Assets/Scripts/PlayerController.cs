@@ -39,7 +39,7 @@ public class PlayerController : MonoBehaviour
         //Debug.Log("jump");
         if( grounded.grounded==true){
             rb.AddForce(RotateVector2(Vector2.up*5), ForceMode2D.Impulse);
-            Debug.Log("jump");
+            //Debug.Log("jump");
         }
         
     }
