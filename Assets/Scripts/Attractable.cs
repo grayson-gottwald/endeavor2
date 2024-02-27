@@ -13,8 +13,10 @@ public class Attractable : MonoBehaviour
     public Vector2 rotatePoint;
     public GameObject currentAttractor;
     public float gravityStrength= 100;
+    private bool negative;
     Transform mtransform;
     Collider2D mcollider;
+    private bool sameDirection;
     Rigidbody2D mrigidbody;
     public bool grounded;
     private float count;
@@ -74,13 +76,33 @@ public class Attractable : MonoBehaviour
                 hit2D =Physics2D.Raycast(currentAttractor.transform.position, gravityDirection, 0,5);
                 surfaceNormal=hit2D.normal;
                 Quaternion surfaceRotation=Quaternion.FromToRotation(transform.up,surfaceNormal)*transform.rotation;
-                Debug.Log(surfaceRotation);
-                transform.rotation = surfaceRotation;
+                //Debug.Log(surfaceRotation);
+                float sinAngle = Mathf.Sin(surfaceRotation.eulerAngles.z * Mathf.Deg2Rad);
+                float angularVelocitySign = Mathf.Sign(mrigidbody.angularVelocity);
+                if (sinAngle > Mathf.PI)
+                {
+                    negative=true;
+                    surfaceRotation = Quaternion.Euler(0, 0, surfaceRotation.eulerAngles.z - 360f);
+                }
+                if (negative){
+                    sameDirection = Mathf.Sign(mrigidbody.angularVelocity) == Mathf.Sign(surfaceRotation.eulerAngles.z-360f);
+                }else{
+                    sameDirection = Mathf.Sign(mrigidbody.angularVelocity) == Mathf.Sign(surfaceRotation.eulerAngles.z);
+                }
+                
+                Debug.Log(sameDirection);
+                Debug.Log(Mathf.Sign(mrigidbody.angularVelocity));
+                Debug.Log(Mathf.Sign(surfaceRotation.eulerAngles.z));
+                if (!sameDirection)
+                {
+                    //Stransform.rotation = surfaceRotation;
+                    Debug.Log("rotated");
+                }
             }
         }
-        private void FixedUpdate() {
+        /*private void FixedUpdate() {
             if (currentAttractor!=null){
                 transform.rotation=Quaternion.identity;
             }
-        }
+        }*/
 }
