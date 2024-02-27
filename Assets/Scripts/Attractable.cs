@@ -52,13 +52,18 @@ public class Attractable : MonoBehaviour
             mrigidbody.freezeRotation=false;
             RotateToCenter();
             RaycastHit2D hit2D;
+            Vector2 gravityDirection = -transform.up;
             hit2D =Physics2D.Raycast(currentAttractor.transform.position, gravityDirection, 0,5);
             surfaceNormal=hit2D.normal;
+
+            gravityDirection = (surfaceNormal).normalized;
+                // Apply gravity
+            mrigidbody.AddForce(gravityDirection, ForceMode2D.Force);
             Quaternion rotationQuaternion = Quaternion.FromToRotation(Vector2.up, surfaceNormal);
 
             //mrigidbody.velocity = Vector2.zero;
             mrigidbody.gravityScale=0;
-            gravityDirection = -transform.up;
+            
             //Debug.Log(gravityDirection);
             gravity = gravityDirection * gravityStrength;
             //mrigidbody.velocity=Vector2.zero;
@@ -76,8 +81,9 @@ public class Attractable : MonoBehaviour
                 hit2D =Physics2D.Raycast(currentAttractor.transform.position, gravityDirection, 0,5);
                 surfaceNormal=hit2D.normal;
                 Quaternion surfaceRotation=Quaternion.FromToRotation(transform.up,surfaceNormal)*transform.rotation;
+                transform.rotation= surfaceRotation;
                 //Debug.Log(surfaceRotation);
-                float sinAngle = Mathf.Sin(surfaceRotation.eulerAngles.z * Mathf.Deg2Rad);
+                /*float sinAngle = Mathf.Sin(surfaceRotation.eulerAngles.z * Mathf.Deg2Rad);
                 float angularVelocitySign = Mathf.Sign(mrigidbody.angularVelocity);
                 if (sinAngle > Mathf.PI)
                 {
@@ -95,9 +101,9 @@ public class Attractable : MonoBehaviour
                 Debug.Log(Mathf.Sign(surfaceRotation.eulerAngles.z));
                 if (!sameDirection)
                 {
-                    //Stransform.rotation = surfaceRotation;
+                    //transform.rotation = surfaceRotation;
                     Debug.Log("rotated");
-                }
+                }*/
             }
         }
         /*private void FixedUpdate() {
