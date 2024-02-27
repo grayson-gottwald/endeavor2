@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System.Linq;
+using Unity.VisualScripting;
 
 public class Attractable : MonoBehaviour
 {
@@ -16,6 +17,7 @@ public class Attractable : MonoBehaviour
     Collider2D mcollider;
     Rigidbody2D mrigidbody;
     public bool grounded;
+    private float count;
     public Vector2 targetPoint = new Vector2(0,0);
     // Start is called before the first frame update
     void Start()
@@ -67,12 +69,18 @@ public class Attractable : MonoBehaviour
     }
     void RotateToCenter(){
             if (currentAttractor!=null){
-                //mrigidbody.velocity=Vector2.zero;
+                //transform.rotation=Quaternion.identity;
                 RaycastHit2D hit2D;
                 hit2D =Physics2D.Raycast(currentAttractor.transform.position, gravityDirection, 0,5);
                 surfaceNormal=hit2D.normal;
                 Quaternion surfaceRotation=Quaternion.FromToRotation(transform.up,surfaceNormal)*transform.rotation;
+                Debug.Log(surfaceRotation);
                 transform.rotation = surfaceRotation;
+            }
+        }
+        private void FixedUpdate() {
+            if (currentAttractor!=null){
+                transform.rotation=Quaternion.identity;
             }
         }
 }

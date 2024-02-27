@@ -49,7 +49,7 @@ public class PlayerController : MonoBehaviour
             effect= grounded.currentAttractor.GetComponent<SurfaceEffector2D>();
             effect.speed=di;
         }else{
-            rb.velocity=inputValue.Get<Vector2>();
+            rb.velocity=inputValue.Get<Vector2>()/2;
         }
             
     } 
