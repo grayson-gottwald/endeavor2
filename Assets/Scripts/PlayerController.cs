@@ -9,6 +9,7 @@ public class PlayerController : MonoBehaviour
     private Attractable grounded;
     private PlayerControls input;
     private Vector2 move;
+    private Vector2 airmove;
     public Rigidbody2D rb;
     InputAction Jump;
     
@@ -38,7 +39,7 @@ public class PlayerController : MonoBehaviour
     private void OnJump(){
         //Debug.Log("jump");
         if( grounded.grounded==true){
-            rb.AddForce(RotateVector2(Vector2.up*5), ForceMode2D.Impulse);
+            rb.AddForce(transform.up*5, ForceMode2D.Impulse);
             //Debug.Log("jump");
         }
         
@@ -47,9 +48,12 @@ public class PlayerController : MonoBehaviour
         float di = inputValue.Get<Vector2>().x;
         if (grounded.grounded==true){
             effect= grounded.currentAttractor.GetComponent<SurfaceEffector2D>();
-            effect.speed=di;
+            effect.speed=di*1.5f;
         }else{
-            rb.velocity=inputValue.Get<Vector2>()/2;
+            //rb.velocity+=(RotateVector2(inputValue.Get<Vector2>())*200,ForceMode2D.Force);
+           airmove = new Vector2(inputValue.Get<Vector2>().x,0)*3;
+           airmove=RotateVector2(airmove);
+           rb.velocity+=airmove;
         }
             
     } 
