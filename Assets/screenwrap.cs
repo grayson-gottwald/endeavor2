@@ -20,7 +20,7 @@ public class screenwrap : MonoBehaviour
         float l= Camera.main.ScreenToWorldPoint(new Vector2(0,0)).x;
         float b=Camera.main.ScreenToWorldPoint(new Vector2(0,0)).y;
         float t= Camera.main.ScreenToWorldPoint(new Vector2(Screen.width,Screen.height)).y;
-        Debug.Log(rb.velocity);
+        //Debug.Log(rb.velocity);
         if(screenPos.x<=0&& rb.velocity.x<0){
             transform.position=new Vector2(r,transform.position.y);
         }else if(screenPos.x>=Screen.width&& rb.velocity.x>0){

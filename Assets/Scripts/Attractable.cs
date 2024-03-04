@@ -21,12 +21,14 @@ public class Attractable : MonoBehaviour
     public bool grounded;
     private float count;
     public Vector2 targetPoint = new Vector2(0,0);
+    public PlayerController play;
     // Start is called before the first frame update
     void Start()
     {
         mtransform = GetComponent<Transform>();
         mcollider=GetComponent<Collider2D>();
         mrigidbody=GetComponent<Rigidbody2D>();
+        play= GetComponent<PlayerController>();
 
     }
 
@@ -42,7 +44,7 @@ public class Attractable : MonoBehaviour
             mrigidbody.velocity=Vector2.zero;
             rotatePoint=contact.point;
             grounded=true;
-            
+            play.doub=true;
         }
     }
     private void OnCollisionExit2D(Collision2D other) {
@@ -58,7 +60,7 @@ public class Attractable : MonoBehaviour
             Vector2 surfaceNormal = hit2D.normal;*/
             gravityDirection = currentAttractor.transform.position - transform.position;
             gravityDirection.Normalize();
-            mrigidbody.AddForce(gravityDirection * 1, ForceMode2D.Force);
+            mrigidbody.AddForce(gravityDirection * 0.5f, ForceMode2D.Force);
             RotateToCenter();
         }else if(grounded==false){
             mrigidbody.gravityScale=0;

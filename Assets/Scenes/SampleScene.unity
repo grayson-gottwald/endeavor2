@@ -402,6 +402,22 @@ PrefabInstance:
       propertyPath: m_UseAutoMass
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4518909539152119179, guid: 14e41940a9ff01b48bae871b8cd01854, type: 3}
+      propertyPath: m_Size.x
+      value: 20.84
+      objectReference: {fileID: 0}
+    - target: {fileID: 4518909539152119179, guid: 14e41940a9ff01b48bae871b8cd01854, type: 3}
+      propertyPath: m_Size.y
+      value: 20.85018
+      objectReference: {fileID: 0}
+    - target: {fileID: 4518909539152119179, guid: 14e41940a9ff01b48bae871b8cd01854, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: f513eaf0abbf6b94e8cec0b7263580a5, type: 3}
+    - target: {fileID: 4518909539152119179, guid: 14e41940a9ff01b48bae871b8cd01854, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4518909539152119181, guid: 14e41940a9ff01b48bae871b8cd01854, type: 3}
       propertyPath: m_Name
       value: Circle (1)

@@ -12,6 +12,8 @@ public class PlayerController : MonoBehaviour
     private Vector2 airmove;
     public Rigidbody2D rb;
     InputAction Jump;
+    public bool doub;
+    public Vector2 moveDirection;
     
     
 
@@ -39,19 +41,28 @@ public class PlayerController : MonoBehaviour
     private void OnJump(){
         //Debug.Log("jump");
         if( grounded.grounded==true){
-            rb.AddForce(transform.up*5, ForceMode2D.Impulse);
+            rb.AddForce(transform.up*8, ForceMode2D.Impulse);
             //Debug.Log("jump");
+        }else if(doub==true){
+            rb.freezeRotation=false;
+            //moveDirection = input.basic.move.ReadValue<Vector2>();
+            Debug.Log(moveDirection);
+            float targetAngle = Mathf.Atan2(moveDirection.y, moveDirection.x) * Mathf.Rad2Deg;
+            transform.rotation = Quaternion.Euler(0, 0, targetAngle+90);
+            rb.freezeRotation=true;
+            doub=false;
         }
         
     }
     private void OnMove(InputValue inputValue){
         float di = inputValue.Get<Vector2>().x;
+        moveDirection=inputValue.Get<Vector2>();
         if (grounded.grounded==true){
             effect= grounded.currentAttractor.GetComponent<SurfaceEffector2D>();
             effect.speed=di*1.5f;
         }else{
             //rb.velocity+=(RotateVector2(inputValue.Get<Vector2>())*200,ForceMode2D.Force);
-           airmove = new Vector2(inputValue.Get<Vector2>().x,0)*3;
+           airmove = new Vector2(inputValue.Get<Vector2>().x,0)*0.1f;
            airmove=RotateVector2(airmove);
            rb.velocity+=airmove;
         }
