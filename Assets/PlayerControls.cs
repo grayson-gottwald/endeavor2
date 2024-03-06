@@ -180,6 +180,34 @@ public partial class @PlayerControls : IInputActionCollection2, IDisposable
                     ""isPartOfComposite"": false
                 }
             ]
+        },
+        {
+            ""name"": ""Selector"",
+            ""id"": ""544979d4-8531-4d57-9883-92999c4a95ae"",
+            ""actions"": [
+                {
+                    ""name"": ""New action"",
+                    ""type"": ""Button"",
+                    ""id"": ""3a92d2fe-f1cb-4696-80e8-f0ac37bc4363"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                }
+            ],
+            ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""505d5735-4dc3-43c3-ac4b-853ef5cb3d8d"",
+                    ""path"": """",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""New action"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                }
+            ]
         }
     ],
     ""controlSchemes"": []
@@ -188,6 +216,9 @@ public partial class @PlayerControls : IInputActionCollection2, IDisposable
         m_basic = asset.FindActionMap("basic", throwIfNotFound: true);
         m_basic_move = m_basic.FindAction("move", throwIfNotFound: true);
         m_basic_Jump = m_basic.FindAction("Jump", throwIfNotFound: true);
+        // Selector
+        m_Selector = asset.FindActionMap("Selector", throwIfNotFound: true);
+        m_Selector_Newaction = m_Selector.FindAction("New action", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -284,9 +315,46 @@ public partial class @PlayerControls : IInputActionCollection2, IDisposable
         }
     }
     public BasicActions @basic => new BasicActions(this);
+
+    // Selector
+    private readonly InputActionMap m_Selector;
+    private ISelectorActions m_SelectorActionsCallbackInterface;
+    private readonly InputAction m_Selector_Newaction;
+    public struct SelectorActions
+    {
+        private @PlayerControls m_Wrapper;
+        public SelectorActions(@PlayerControls wrapper) { m_Wrapper = wrapper; }
+        public InputAction @Newaction => m_Wrapper.m_Selector_Newaction;
+        public InputActionMap Get() { return m_Wrapper.m_Selector; }
+        public void Enable() { Get().Enable(); }
+        public void Disable() { Get().Disable(); }
+        public bool enabled => Get().enabled;
+        public static implicit operator InputActionMap(SelectorActions set) { return set.Get(); }
+        public void SetCallbacks(ISelectorActions instance)
+        {
+            if (m_Wrapper.m_SelectorActionsCallbackInterface != null)
+            {
+                @Newaction.started -= m_Wrapper.m_SelectorActionsCallbackInterface.OnNewaction;
+                @Newaction.performed -= m_Wrapper.m_SelectorActionsCallbackInterface.OnNewaction;
+                @Newaction.canceled -= m_Wrapper.m_SelectorActionsCallbackInterface.OnNewaction;
+            }
+            m_Wrapper.m_SelectorActionsCallbackInterface = instance;
+            if (instance != null)
+            {
+                @Newaction.started += instance.OnNewaction;
+                @Newaction.performed += instance.OnNewaction;
+                @Newaction.canceled += instance.OnNewaction;
+            }
+        }
+    }
+    public SelectorActions @Selector => new SelectorActions(this);
     public interface IBasicActions
     {
         void OnMove(InputAction.CallbackContext context);
         void OnJump(InputAction.CallbackContext context);
+    }
+    public interface ISelectorActions
+    {
+        void OnNewaction(InputAction.CallbackContext context);
     }
 }
