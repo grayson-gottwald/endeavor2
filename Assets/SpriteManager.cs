@@ -1,12 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagment;
+using UnityEngine.SceneManagement;
 using UnityEditor;
 
 public class SpriteManager : MonoBehaviour
 {
-    public spriteRenderer sr;
+    public SpriteRenderer sr;
     public List<Sprite> skins = new List<Sprite>();
     private int selectedSkin=0;
     public GameObject playerskin;
@@ -25,7 +25,7 @@ public class SpriteManager : MonoBehaviour
         sr.sprite=skins[selectedSkin];
     }
     public void PlayGame(){
-        PrefabUtility.SaveAsPrefabAsset(playerskin, "Asset/selectedskin.prefab");
+        PrefabUtility.SaveAsPrefabAsset(playerskin, "Assets/characters/Player.prefab");
         
     }
 }
