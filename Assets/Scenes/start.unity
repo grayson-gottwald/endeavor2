@@ -209,7 +209,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 5
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &132143760
 GameObject:
@@ -221,6 +221,7 @@ GameObject:
   m_Component:
   - component: {fileID: 132143762}
   - component: {fileID: 132143761}
+  - component: {fileID: 132143763}
   m_Layer: 0
   m_Name: Purple shpiffy
   m_TagString: Untagged
@@ -287,14 +288,44 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 132143760}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -7.59, y: 0.16, z: 0}
-  m_LocalScale: {x: 3.03, y: 3.03, z: 3.03}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -288.72357, y: 6.0863996, z: -3423.5999}
+  m_LocalScale: {x: 115.26119, y: 115.26119, z: 115.26119}
   m_ConstrainProportionsScale: 1
   m_Children: []
-  m_Father: {fileID: 0}
-  m_RootOrder: 3
+  m_Father: {fileID: 412951383}
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &132143763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 132143760}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Actions: {fileID: -944628639613478452, guid: 3e8804b8ee75274428f55003199e883f, type: 3}
+  m_NotificationBehavior: 0
+  m_UIInputModule: {fileID: 0}
+  m_DeviceLostEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_DeviceRegainedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ControlsChangedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ActionEvents: []
+  m_NeverAutoSwitchControlSchemes: 0
+  m_DefaultControlScheme: 
+  m_DefaultActionMap: Selector
+  m_SplitScreenIndex: -1
+  m_Camera: {fileID: 0}
 --- !u!1 &167515237
 GameObject:
   m_ObjectHideFlags: 0
@@ -328,11 +359,11 @@ RectTransform:
   m_Children:
   - {fileID: 1384957944}
   m_Father: {fileID: 412951383}
-  m_RootOrder: 2
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -394.9994, y: -120.99995}
+  m_AnchoredPosition: {x: -286, y: -110}
   m_SizeDelta: {x: 100, y: 30}
   m_Pivot: {x: 0.50000024, y: 0.50000036}
 --- !u!114 &167515239
@@ -521,6 +552,7 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 132143762}
   - {fileID: 1791470885}
   - {fileID: 1170454662}
   - {fileID: 167515238}
@@ -583,7 +615,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 4
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &721162189
 GameObject:
@@ -682,7 +714,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 7
+  m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &908383880
 GameObject:
@@ -801,11 +833,11 @@ RectTransform:
   m_Children:
   - {fileID: 1836261159}
   m_Father: {fileID: 412951383}
-  m_RootOrder: 1
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -507.0006, y: 5.999992}
+  m_AnchoredPosition: {x: -398.00122, y: 16.999937}
   m_SizeDelta: {x: 50, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1170454663
@@ -1066,6 +1098,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd50be2de13921e469422e0d0cdee210, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  prefabToInstantiate: {fileID: 412951379}
 --- !u!4 &1477919266
 Transform:
   m_ObjectHideFlags: 0
@@ -1079,7 +1112,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 6
+  m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1791470884
 GameObject:
@@ -1114,11 +1147,11 @@ RectTransform:
   m_Children:
   - {fileID: 1870024321}
   m_Father: {fileID: 412951383}
-  m_RootOrder: 0
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -284.00076, y: 5.999992}
+  m_AnchoredPosition: {x: -175.00136, y: 16.999937}
   m_SizeDelta: {x: 50, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1791470886
