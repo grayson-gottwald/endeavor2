@@ -186,9 +186,18 @@ public partial class @PlayerControls : IInputActionCollection2, IDisposable
             ""id"": ""544979d4-8531-4d57-9883-92999c4a95ae"",
             ""actions"": [
                 {
-                    ""name"": ""New action"",
-                    ""type"": ""Button"",
+                    ""name"": ""move"",
+                    ""type"": ""Value"",
                     ""id"": ""3a92d2fe-f1cb-4696-80e8-f0ac37bc4363"",
+                    ""expectedControlType"": ""Vector2"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""select"",
+                    ""type"": ""Button"",
+                    ""id"": ""ef0f88a5-b72a-4417-b204-ba835af2dcef"",
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
                     ""interactions"": """",
@@ -197,13 +206,189 @@ public partial class @PlayerControls : IInputActionCollection2, IDisposable
             ],
             ""bindings"": [
                 {
-                    ""name"": """",
-                    ""id"": ""505d5735-4dc3-43c3-ac4b-853ef5cb3d8d"",
-                    ""path"": """",
+                    ""name"": ""left stick"",
+                    ""id"": ""090fb8bc-0b29-40b0-8f00-ab0249cebdb6"",
+                    ""path"": ""2DVector"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""New action"",
+                    ""action"": ""move"",
+                    ""isComposite"": true,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""up"",
+                    ""id"": ""fac709f1-08ab-4cb9-9ad7-8b2c2b10578d"",
+                    ""path"": ""<Gamepad>/leftStick/up"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""down"",
+                    ""id"": ""96006ec1-1e35-49d6-bdbd-e92b8dc649a1"",
+                    ""path"": ""<Gamepad>/leftStick/down"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""left"",
+                    ""id"": ""650976ff-9a70-4498-a2e2-1c29bf0617c9"",
+                    ""path"": ""<Gamepad>/leftStick/left"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""right"",
+                    ""id"": ""ba3ab7da-53ad-43ae-96e8-8ef988748e0d"",
+                    ""path"": ""<Gamepad>/leftStick/right"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""dpad"",
+                    ""id"": ""f255f132-a114-4a0c-9704-112ff2db70d2"",
+                    ""path"": ""2DVector"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""move"",
+                    ""isComposite"": true,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""up"",
+                    ""id"": ""4ddb2a4d-5246-4233-adcd-53ca6e5002df"",
+                    ""path"": ""<Gamepad>/dpad/up"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""down"",
+                    ""id"": ""5d1f5122-7a65-43c9-9834-0d6e4c6ab1f6"",
+                    ""path"": ""<Gamepad>/dpad/down"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""left"",
+                    ""id"": ""8a8cda3f-1308-435d-a4d4-3896e574da5d"",
+                    ""path"": ""<Gamepad>/dpad/left"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""right"",
+                    ""id"": ""6964171f-7f87-4424-b0ae-4a74cc6e5df7"",
+                    ""path"": ""<Gamepad>/dpad/right"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""keyboard"",
+                    ""id"": ""419fc1e9-a038-4797-888a-8b9072fd99a3"",
+                    ""path"": ""2DVector"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""move"",
+                    ""isComposite"": true,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""up"",
+                    ""id"": ""be9f355f-ba43-4f0a-b786-b779eb8764b4"",
+                    ""path"": ""<Keyboard>/w"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""down"",
+                    ""id"": ""829ac403-f224-4e63-880e-6bdda36719bc"",
+                    ""path"": ""<Keyboard>/s"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""left"",
+                    ""id"": ""96753687-0ea2-4342-9532-2de2f8ba2e0f"",
+                    ""path"": ""<Keyboard>/a"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""right"",
+                    ""id"": ""530eff36-783f-490b-8d63-f6da3d3c5b43"",
+                    ""path"": ""<Keyboard>/d"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""37c5b1c4-ccd4-4ccc-8785-b30e1e59ad42"",
+                    ""path"": ""<Gamepad>/buttonSouth"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""select"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""17c3bd76-0fdb-4444-b8e0-35a8543260f2"",
+                    ""path"": ""<Keyboard>/space"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""select"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -218,7 +403,8 @@ public partial class @PlayerControls : IInputActionCollection2, IDisposable
         m_basic_Jump = m_basic.FindAction("Jump", throwIfNotFound: true);
         // Selector
         m_Selector = asset.FindActionMap("Selector", throwIfNotFound: true);
-        m_Selector_Newaction = m_Selector.FindAction("New action", throwIfNotFound: true);
+        m_Selector_move = m_Selector.FindAction("move", throwIfNotFound: true);
+        m_Selector_select = m_Selector.FindAction("select", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -319,12 +505,14 @@ public partial class @PlayerControls : IInputActionCollection2, IDisposable
     // Selector
     private readonly InputActionMap m_Selector;
     private ISelectorActions m_SelectorActionsCallbackInterface;
-    private readonly InputAction m_Selector_Newaction;
+    private readonly InputAction m_Selector_move;
+    private readonly InputAction m_Selector_select;
     public struct SelectorActions
     {
         private @PlayerControls m_Wrapper;
         public SelectorActions(@PlayerControls wrapper) { m_Wrapper = wrapper; }
-        public InputAction @Newaction => m_Wrapper.m_Selector_Newaction;
+        public InputAction @move => m_Wrapper.m_Selector_move;
+        public InputAction @select => m_Wrapper.m_Selector_select;
         public InputActionMap Get() { return m_Wrapper.m_Selector; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -334,16 +522,22 @@ public partial class @PlayerControls : IInputActionCollection2, IDisposable
         {
             if (m_Wrapper.m_SelectorActionsCallbackInterface != null)
             {
-                @Newaction.started -= m_Wrapper.m_SelectorActionsCallbackInterface.OnNewaction;
-                @Newaction.performed -= m_Wrapper.m_SelectorActionsCallbackInterface.OnNewaction;
-                @Newaction.canceled -= m_Wrapper.m_SelectorActionsCallbackInterface.OnNewaction;
+                @move.started -= m_Wrapper.m_SelectorActionsCallbackInterface.OnMove;
+                @move.performed -= m_Wrapper.m_SelectorActionsCallbackInterface.OnMove;
+                @move.canceled -= m_Wrapper.m_SelectorActionsCallbackInterface.OnMove;
+                @select.started -= m_Wrapper.m_SelectorActionsCallbackInterface.OnSelect;
+                @select.performed -= m_Wrapper.m_SelectorActionsCallbackInterface.OnSelect;
+                @select.canceled -= m_Wrapper.m_SelectorActionsCallbackInterface.OnSelect;
             }
             m_Wrapper.m_SelectorActionsCallbackInterface = instance;
             if (instance != null)
             {
-                @Newaction.started += instance.OnNewaction;
-                @Newaction.performed += instance.OnNewaction;
-                @Newaction.canceled += instance.OnNewaction;
+                @move.started += instance.OnMove;
+                @move.performed += instance.OnMove;
+                @move.canceled += instance.OnMove;
+                @select.started += instance.OnSelect;
+                @select.performed += instance.OnSelect;
+                @select.canceled += instance.OnSelect;
             }
         }
     }
@@ -355,6 +549,7 @@ public partial class @PlayerControls : IInputActionCollection2, IDisposable
     }
     public interface ISelectorActions
     {
-        void OnNewaction(InputAction.CallbackContext context);
+        void OnMove(InputAction.CallbackContext context);
+        void OnSelect(InputAction.CallbackContext context);
     }
 }
