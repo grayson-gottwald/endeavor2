@@ -211,11 +211,6 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &132143760 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6850314397215592514, guid: 65d3201b7a279ec40bb8a348f9fe9cbc, type: 3}
-  m_PrefabInstance: {fileID: 6850314397154790098}
-  m_PrefabAsset: {fileID: 0}
 --- !u!212 &132143761 stripped
 SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 6850314397215592515, guid: 65d3201b7a279ec40bb8a348f9fe9cbc, type: 3}
@@ -263,7 +258,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: e8b3bec3754908c42aa9eba1ecb73e77, type: 3}
   - {fileID: 21300000, guid: a7a8383753101094a80c401f826dabbe, type: 3}
   - {fileID: 21300000, guid: 5774d21dfa25204439f91ec52c938bda, type: 3}
-  playerskin: {fileID: 132143760}
+  playerskin: {fileID: 5706870620146486993, guid: 7eba7caf935fdf14d99557f33705b9e5, type: 3}
 --- !u!4 &449455613
 Transform:
   m_ObjectHideFlags: 0

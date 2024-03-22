@@ -29,7 +29,7 @@ public class PlayerController : MonoBehaviour
     {
        input=new PlayerControls();
        grounded =GetComponent<Attractable>();
-       
+       rb = GetComponent<Rigidbody2D>();
        
     }
 

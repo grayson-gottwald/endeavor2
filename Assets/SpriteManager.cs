@@ -25,7 +25,7 @@ public class SpriteManager : MonoBehaviour
         sr.sprite=skins[selectedSkin];
     }
     public void PlayGame(){
-        PrefabUtility.SaveAsPrefabAsset(playerskin, "Assets/characters/Player.prefab");
+        PrefabUtility.SaveAsPrefabAsset(playerskin, "Assets/characters/skin.prefab");
         
     }
 }
