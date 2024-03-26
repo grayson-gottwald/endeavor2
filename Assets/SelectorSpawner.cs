@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class SelectorSpawner : MonoBehaviour
 {
-public InputManager manager;
+//public InputManager manager;
 public GameObject prefabToInstantiate;
 
 
@@ -13,6 +13,6 @@ public GameObject prefabToInstantiate;
         
     }
     public void MakePlayer(){
-        get
+        
     }
 }
