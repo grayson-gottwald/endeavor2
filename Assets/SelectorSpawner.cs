@@ -5,14 +5,16 @@ using UnityEngine;
 public class SelectorSpawner : MonoBehaviour
 {
 //public InputManager manager;
-public GameObject prefabToInstantiate;
+    //public PlayerInput playerInput;
 
+    private void Start()
+    {
+        // Get a reference to the PlayerInput component attached to this GameObject
+        //playerInput = GetComponent<PlayerInput>();
 
-    // Example method to create a new GameObject from the prefab
-    public void Start(){
+        // Access the player ID
+        //int playerID = playerInput.playerIndex;
         
-    }
-    public void MakePlayer(){
-        
+        //Debug.Log("Player ID: " + playerID);
     }
 }
