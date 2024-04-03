@@ -3,18 +3,18 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEditor;
+using UnityEngine.UI;
 
 public class SpriteManager : MonoBehaviour
 {
     public SpriteRenderer s;
-    public SpriteRenderer sr;
+    public Image sr;
     public List<Sprite> skins = new List<Sprite>();
     private int selectedSkin=0;
     public GameObject playerskin;
     public void Start() {
         playerskin=transform.Find("skin").gameObject;
         s=playerskin.GetComponent<SpriteRenderer>();
-        sr=GetComponentInParent<SpriteRenderer>();
     }
     public void nextOption(){
         selectedSkin=selectedSkin+1;

@@ -738,6 +738,8 @@ GameObject:
   - component: {fileID: 1833268970451700863}
   - component: {fileID: 1833268970451700860}
   - component: {fileID: 5213312151093797837}
+  - component: {fileID: 329392777704636185}
+  - component: {fileID: -2478410596515199224}
   m_Layer: 0
   m_Name: Purple shpiffy
   m_TagString: Untagged
@@ -844,9 +846,29 @@ MonoBehaviour:
   m_ActionEvents: []
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
-  m_DefaultActionMap: basic
+  m_DefaultActionMap: Selector
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
+--- !u!114 &329392777704636185
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1833268970451700861}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e2734873f341054bb1d56c744dff6d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!222 &-2478410596515199224
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1833268970451700861}
+  m_CullTransparentMesh: 1
 --- !u!1 &1833268970687906440
 GameObject:
   m_ObjectHideFlags: 0

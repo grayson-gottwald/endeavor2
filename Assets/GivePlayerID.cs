@@ -1,11 +1,15 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEditor;
+using UnityEngine.UI;
+using UnityEngine.InputSystem;
 
 public class GivePlayerID : MonoBehaviour
 {
     // Start is called before the first frame update
-    private PlayerInput playerInput;
+    public PlayerInput playerInput;
 
     private void Start()
     {
