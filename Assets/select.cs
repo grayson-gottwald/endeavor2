@@ -15,6 +15,7 @@ public class select : MonoBehaviour
     public Button back;
     public Button selector;
     public PlayerControls pl;
+    private bool cancel;
     // Start is called before the first frame update
     void Start()
     {
@@ -24,9 +25,22 @@ public class select : MonoBehaviour
     // Update is called once per frame
     void OnMove(InputValue inputValue){
         float di = inputValue.Get<Vector2>().x;
-        if (di<0){
+        if (di<0&&cancel==false){
             back.onClick.Invoke();
+            cancel=true;
+            return;
+            }
+        if(di==0){
+            cancel=false;
         }
+        if(di>0&&cancel==false){
+            next.onClick.Invoke();
+            cancel=true;
+            return;
+        }
+    }
+    void onSelect(InputValue input){
+        selector.onClick.Invoke();
     }
 
 

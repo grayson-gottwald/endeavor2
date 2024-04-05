@@ -8,12 +8,13 @@ using UnityEngine.UI;
 public class SpriteManager : MonoBehaviour
 {
     public SpriteRenderer s;
+    public bool Ready=false;
     public Image sr;
     public List<Sprite> skins = new List<Sprite>();
     private int selectedSkin=0;
     public GameObject playerskin;
     public void Start() {
-        playerskin=transform.Find("skin").gameObject;
+        playerskin=GameObject.Find("skin");
         s=playerskin.GetComponent<SpriteRenderer>();
     }
     public void nextOption(){
@@ -33,7 +34,7 @@ public class SpriteManager : MonoBehaviour
         s.sprite = skins[selectedSkin];
     }
     public void PlayGame(){
-        PrefabUtility.SaveAsPrefabAsset(playerskin, "Assets/characters/skin.prefab");
+        Ready=true;
         
     }
 }
