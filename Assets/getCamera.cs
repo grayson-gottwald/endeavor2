@@ -9,14 +9,11 @@ using UnityEngine.UI;
 
 public class getCamera : MonoBehaviour
 {
-    public GameObject canvasPrefab;
-
+    public Camera playerCamera;
+    
     void Start()
     {
-        // Instantiate the Canvas prefab
-        GameObject canvasInstance = Instantiate(canvasPrefab);
-        
-        // Get the PlayerInput component from the instantiated Canvas
-        
+        PlayerInput playerInput = GetComponent<PlayerInput>();
+        playerInput.camera = playerCamera;
     }
 }
