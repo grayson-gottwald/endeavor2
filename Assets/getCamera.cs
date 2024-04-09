@@ -9,21 +9,14 @@ using UnityEngine.UI;
 
 public class getCamera : MonoBehaviour
 {
-    public Camera cam;
-    public GameObject came;
-    private PlayerInput l;
-    // Start is called before the first frame update
+    public GameObject canvasPrefab;
+
     void Start()
     {
-        came= GameObject.Find("MainCamera");
-        cam= came.GetComponent<Camera>();
-        l= GetComponent<PlayerInput>();
-        l.camera=cam;
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
+        // Instantiate the Canvas prefab
+        GameObject canvasInstance = Instantiate(canvasPrefab);
+        
+        // Get the PlayerInput component from the instantiated Canvas
         
     }
 }
