@@ -926,7 +926,7 @@ GameObject:
   - component: {fileID: 8753775762316498111}
   - component: {fileID: 4836507149826033091}
   - component: {fileID: 2242349300249524990}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: playerCanvas
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -942,8 +942,8 @@ RectTransform:
   m_GameObject: {fileID: 8624007331906415092}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -93.98875}
-  m_LocalScale: {x: 0, y: 0, z: 0}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1941978789323154113}
   - {fileID: 6429415048168151943}
@@ -1035,7 +1035,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6429415048168151943}
   - component: {fileID: 1489595410683884272}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: SpriteManagner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1098,6 +1098,10 @@ PrefabInstance:
     - target: {fileID: 2977073156730748903, guid: 7eba7caf935fdf14d99557f33705b9e5, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2977073156730748910, guid: 7eba7caf935fdf14d99557f33705b9e5, type: 3}
+      propertyPath: m_Layer
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 5706870620146486993, guid: 7eba7caf935fdf14d99557f33705b9e5, type: 3}
       propertyPath: m_Name

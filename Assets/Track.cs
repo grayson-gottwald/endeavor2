@@ -11,12 +11,7 @@ public class Track : MonoBehaviour
     {
         // Get the total number of objectToTrack in the scene
         GameObject[] objects = GameObject.FindGameObjectsWithTag(objectToTrack.tag);
-        Debug.Log(objectToTrack.tag);
-        
         int totalObjects = objects.Length;
-        if (totalObjects>0){
-            Debug.Log(totalObjects);
-        }
 
         // Calculate the number of rows and columns based on the total number of objects
         int rows = Mathf.CeilToInt(Mathf.Sqrt(totalObjects));
@@ -36,9 +31,10 @@ public class Track : MonoBehaviour
             // Calculate the position of the current object within its cell
             float posX = -mainCamera.orthographicSize + (cellWidth * col) + (cellWidth / 2f);
             float posY = mainCamera.orthographicSize - (cellHeight * row) - (cellHeight / 2f);
+            float posZ = objectToTrack.transform.position.z; // Get the z-position of the tracked object
 
             // Set the position of the object
-            Vector3 newPosition = new Vector3(posX, posY, 0f);
+            Vector3 newPosition = new Vector3(posX, posY, -1);
             objects[i].transform.position = newPosition;
 
             // Set the scale of the object to fit within its cell
