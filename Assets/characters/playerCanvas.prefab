@@ -928,7 +928,7 @@ GameObject:
   - component: {fileID: 2242349300249524990}
   m_Layer: 0
   m_Name: playerCanvas
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
