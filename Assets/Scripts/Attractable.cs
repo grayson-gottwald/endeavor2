@@ -8,7 +8,7 @@ public class Attractable : MonoBehaviour
 {
     private Vector2 surfaceNormal;
     public Vector2 gravity;
-    private bool rotateToCenter=true;
+    //private bool rotateToCenter=true;
     public Vector2 gravityDirection;
     public Vector2 rotatePoint;
     public GameObject currentAttractor;
