@@ -4,7 +4,9 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
-
+using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.InputSystem.Users;
+using UnityEngine.InputSystem.Utilities;
 public class keep : MonoBehaviour
 {
     private PlayerInput m;
@@ -45,7 +47,7 @@ public class keep : MonoBehaviour
     {
          pID=Instantiate(PlayerPrefab);
          e=pID.GetComponent<PlayerInput>();
-         //e.playerIndexSet
+         e.m_PlayerIndex=m.playerIndex;
     }
 
 }

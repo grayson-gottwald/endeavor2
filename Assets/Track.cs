@@ -7,7 +7,7 @@ public class Track : MonoBehaviour
     public GameObject objectToTrack; // The game object to track
     public Camera mainCamera; // The main camera in the scene
     //n is to control the for loop
-    private int n=0;
+    private int n=1;
     public int h;
     public float spacingFactor = 1f;
 
@@ -29,14 +29,7 @@ public class Track : MonoBehaviour
         for (int i = n; i < totalObjects+n; i++)
         {
             float posX=0;
-            // Calculate the position of the current object within its cell
-            /*if (totalObjects==1){
-                posX=0;
-            }else if (i>(totalObjects+1)/2){
-                posX =(canvasWidth/(totalObjects+1)*i); // Equidistant positioning from the center
-            }else{
-                posX = -(canvasWidth) +(canvasWidth/(totalObjects+1)*i); // Equidistant positioning from the center
-            }*/
+            /*
             if (totalObjects%2!=0){
                 if(i+1>totalObjects/2){
                     if (i>totalObjects/2){
@@ -54,7 +47,8 @@ public class Track : MonoBehaviour
                 }else{
                     posX = -(canvasWidth) + (i * ((canvasWidth) / totalObjects));
                 }
-            }
+            }*/
+            posX= -canvasWidth+(i*(canvasWidth*2)/(totalObjects+n));
             float posY = 0f; // No vertical offset
 
             // Set the position of the object

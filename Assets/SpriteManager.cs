@@ -32,9 +32,11 @@ public class SpriteManager : MonoBehaviour
         }
         sr.sprite=skins[selectedSkin];
         s.sprite = skins[selectedSkin];
+        //Debug.Log("test");
     }
     public void PlayGame(){
-        Ready=true;
+        Debug.Log("tried");
+        SceneManager.LoadScene("level1");
         
     }
 }

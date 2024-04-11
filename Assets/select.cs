@@ -39,7 +39,8 @@ public class select : MonoBehaviour
             return;
         }
     }
-    void onSelect(InputValue input){
+    void OnSelect(InputValue input){
+        Debug.Log("here");
         selector.onClick.Invoke();
     }
 
