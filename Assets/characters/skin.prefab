@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 2977073156730748903}
   - component: {fileID: 7166731210934788327}
-  - component: {fileID: 1774308645984268327}
   - component: {fileID: 459106912}
   m_Layer: 0
   m_Name: skin
@@ -46,36 +45,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd50be2de13921e469422e0d0cdee210, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &1774308645984268327
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2977073156730748910}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Actions: {fileID: 0}
-  m_NotificationBehavior: 0
-  m_UIInputModule: {fileID: 0}
-  m_DeviceLostEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_DeviceRegainedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ControlsChangedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ActionEvents: []
-  m_NeverAutoSwitchControlSchemes: 0
-  m_DefaultControlScheme: 
-  m_DefaultActionMap: basic
-  m_SplitScreenIndex: 1
-  m_Camera: {fileID: 0}
 --- !u!114 &459106912
 MonoBehaviour:
   m_ObjectHideFlags: 0

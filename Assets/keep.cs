@@ -1,15 +1,31 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class keep : MonoBehaviour
 {
-    private GameObject m;
+    private PlayerInput m;
+    private PlayerInput e;
+    private GameObject pID;
+
+    public GameObject PlayerPrefab {
+         get; 
+         private set; 
+         }
+
     // Start is called before the first frame update
     void Start()
     {
-       m= GetComponent<GameObject>();
-       DontDestroyOnLoad(m); 
+       m= GetComponentInParent<PlayerInput>();
+       if(m!=null){
+        Debug.Log(m.playerIndex);
+       }
+       
+       transform.SetParent(null);
+       DontDestroyOnLoad(gameObject); 
     }
 
     // Update is called once per frame
@@ -17,4 +33,19 @@ public class keep : MonoBehaviour
     {
         
     }
+    private void OnEnable()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+         pID=Instantiate(PlayerPrefab);
+         e=pID.GetComponent<PlayerInput>();
+         e.playerIndexSet
+    }
+
 }
