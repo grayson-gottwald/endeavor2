@@ -45,7 +45,7 @@ public class keep : MonoBehaviour
     {
          pID=Instantiate(PlayerPrefab);
          e=pID.GetComponent<PlayerInput>();
-         e.playerIndexSet
+         //e.playerIndexSet
     }
 
 }
