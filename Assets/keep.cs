@@ -7,27 +7,32 @@ using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.InputSystem.Users;
 using UnityEngine.InputSystem.Utilities;
+using UnityEditor;
 public class keep : MonoBehaviour
 {
     private PlayerInput m;
     private PlayerInput e;
     private GameObject pID;
+    public GameObject PlayerPrefab;
+    private string path= "characters/Player.prefab";
 
-    public GameObject PlayerPrefab {
-         get; 
-         private set; 
-         }
 
     // Start is called before the first frame update
     void Start()
     {
-       m= GetComponentInParent<PlayerInput>();
-       if(m!=null){
-        Debug.Log(m.playerIndex);
-       }
-       
-       transform.SetParent(null);
-       DontDestroyOnLoad(gameObject); 
+        PlayerPrefab = Assets.Load<GameObject>(path);
+        if (PlayerPrefab!=null){
+            Debug.Log("worked");
+        }else{
+            Debug.Log("no worked");
+        }
+        m= GetComponentInParent<PlayerInput>();
+        if(m!=null){
+            Debug.Log(m.playerIndex);
+        }
+        
+        transform.SetParent(null);
+        DontDestroyOnLoad(gameObject); 
     }
 
     // Update is called once per frame
@@ -43,7 +48,7 @@ public class keep : MonoBehaviour
     {
         SceneManager.sceneLoaded -= OnSceneLoaded;
     }
-    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    public void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
          pID=Instantiate(PlayerPrefab);
          e=pID.GetComponent<PlayerInput>();
