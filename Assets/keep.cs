@@ -14,13 +14,13 @@ public class keep : MonoBehaviour
     private PlayerInput e;
     private GameObject pID;
     public GameObject PlayerPrefab;
-    private string path= "characters/Player.prefab";
+    private string prefabPath= "Assets/characters/Player.prefab";
 
 
     // Start is called before the first frame update
     void Start()
     {
-        PlayerPrefab = Assets.Load<GameObject>(path);
+        PlayerPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
         if (PlayerPrefab!=null){
             Debug.Log("worked");
         }else{
@@ -52,7 +52,7 @@ public class keep : MonoBehaviour
     {
          pID=Instantiate(PlayerPrefab);
          e=pID.GetComponent<PlayerInput>();
-         e.m_PlayerIndex=m.playerIndex;
+         e.playerIndex=m.playerIndex;
     }
 
 }

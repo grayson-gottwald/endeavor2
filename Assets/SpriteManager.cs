@@ -36,6 +36,8 @@ public class SpriteManager : MonoBehaviour
     }
     public void PlayGame(){
         Debug.Log("tried");
+        //calling function in keep script to take its parents PlayerInput
+        GameObject s= transform.GetComponent<keep>();
         SceneManager.LoadScene("level1");
         
     }
