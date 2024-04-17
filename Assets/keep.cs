@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
+using System;
+using System.Reflection;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -10,7 +12,7 @@ using UnityEngine.InputSystem.Utilities;
 using UnityEditor;
 public class keep : MonoBehaviour
 {
-    private PlayerInput m;
+    private GameObject m;
     private PlayerInput e;
     private GameObject pID;
     public GameObject PlayerPrefab;
@@ -26,9 +28,8 @@ public class keep : MonoBehaviour
         }else{
             Debug.Log("no worked");
         }
-        m= GetComponentInParent<PlayerInput>();
         if(m!=null){
-            Debug.Log(m.playerIndex);
+            Debug.Log(m);
         }
         
         transform.SetParent(null);
@@ -48,11 +49,38 @@ public class keep : MonoBehaviour
     {
         SceneManager.sceneLoaded -= OnSceneLoaded;
     }
+    public void transferPlayer(){
+        pID=Instantiate(PlayerPrefab);
+        var existingComponent = m.GetComponent("PlayerInput");
+        var newComponent = pID.AddComponent<PlayerInput>();
+        CopyComponentTo(pID,existingComponent);
+    }
+    public void CopyComponentTo(GameObject targetGameObject, Component componentToCopy)
+    {
+        if (componentToCopy != null && targetGameObject != null)
+        {
+            Type type = componentToCopy.GetType();
+            var newComponent = targetGameObject.AddComponent(type);
+
+            // Get all fields of the component
+            FieldInfo[] fields = type.GetFields(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+
+            foreach (FieldInfo field in fields)
+            {
+                // Copy the value of each field from the original component to the new component
+                field.SetValue(newComponent, field.GetValue(componentToCopy));
+            }
+        }
+        else
+        {
+            Debug.LogError("Invalid GameObject or component provided.");
+        }
+    }
     public void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-         pID=Instantiate(PlayerPrefab);
+         
          e=pID.GetComponent<PlayerInput>();
-         e.playerIndex=m.playerIndex;
+         //e.playerIndex=m.playerIndex;
     }
 
 }

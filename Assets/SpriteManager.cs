@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEditor;
 using UnityEngine.UI;
+using JetBrains.Annotations;
 
 public class SpriteManager : MonoBehaviour
 {
@@ -37,7 +38,9 @@ public class SpriteManager : MonoBehaviour
     public void PlayGame(){
         Debug.Log("tried");
         //calling function in keep script to take its parents PlayerInput
-        GameObject s= transform.GetComponent<keep>();
+         GameObject otherGameObject = GameObject.FindGameObjectWithTag("Player");
+         keep Keep=otherGameObject.GetComponent<keep>();
+         Keep.transferPlayer();
         SceneManager.LoadScene("level1");
         
     }
