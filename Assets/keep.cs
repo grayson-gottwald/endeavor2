@@ -10,27 +10,20 @@ using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.InputSystem.Users;
 using UnityEngine.InputSystem.Utilities;
 using UnityEditor;
+using UnityEngine.UI;
+using JetBrains.Annotations;
 public class keep : MonoBehaviour
 {
     private GameObject m;
     private PlayerInput e;
     private GameObject pID;
     public GameObject PlayerPrefab;
-    private string prefabPath= "Assets/characters/Player.prefab";
+    //private string prefabPath= "Assets/characters/Player.prefab";
 
 
     // Start is called before the first frame update
     void Start()
     {
-        PlayerPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
-        if (PlayerPrefab!=null){
-            Debug.Log("worked");
-        }else{
-            Debug.Log("no worked");
-        }
-        if(m!=null){
-            Debug.Log(m);
-        }
         
         transform.SetParent(null);
         DontDestroyOnLoad(gameObject); 
@@ -50,10 +43,10 @@ public class keep : MonoBehaviour
         SceneManager.sceneLoaded -= OnSceneLoaded;
     }
     public void transferPlayer(){
-        pID=Instantiate(PlayerPrefab);
-        var existingComponent = m.GetComponent("PlayerInput");
-        var newComponent = pID.AddComponent<PlayerInput>();
-        CopyComponentTo(pID,existingComponent);
+        SpriteRenderer renderer= PlayerPrefab.GetComponent<SpriteRenderer>();
+        renderer.sprite= gameObject.GetComponent<SpriteRenderer>().sprite;
+        PlayerPrefab.transform.DetachChildren();
+        DontDestroyOnLoad(PlayerPrefab);
     }
     public void CopyComponentTo(GameObject targetGameObject, Component componentToCopy)
     {
@@ -79,7 +72,7 @@ public class keep : MonoBehaviour
     public void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
          
-         e=pID.GetComponent<PlayerInput>();
+        // e=pID.GetComponent<PlayerInput>();
          //e.playerIndex=m.playerIndex;
     }
 

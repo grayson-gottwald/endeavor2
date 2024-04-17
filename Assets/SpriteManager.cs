@@ -38,10 +38,20 @@ public class SpriteManager : MonoBehaviour
     public void PlayGame(){
         Debug.Log("tried");
         //calling function in keep script to take its parents PlayerInput
-         GameObject otherGameObject = GameObject.FindGameObjectWithTag("Player");
-         keep Keep=otherGameObject.GetComponent<keep>();
-         Keep.transferPlayer();
+        //DontDestroyOnLoad(gameObject);
+        GameObject[] skinGameObjects = GameObject.FindGameObjectsWithTag("Skin");
+        foreach (GameObject skinGameObject in skinGameObjects)
+        {
+            keep keepScript = skinGameObject.GetComponent<keep>();
+            if (keepScript != null)
+            {
+                keepScript.transferPlayer();
+            }
+        //GameObject otherGameObject = GameObject.Find("skin");
+        //keep Keep=otherGameObject.GetComponent<keep>();
+        //Keep.transferPlayer();
         SceneManager.LoadScene("level1");
         
     }
+}
 }

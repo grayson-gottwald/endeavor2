@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 459106912}
   m_Layer: 0
   m_Name: skin
-  m_TagString: Untagged
+  m_TagString: Skin
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -57,3 +57,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96bb6402ddce62f47a7f3a354a2ff6dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  PlayerPrefab: {fileID: 0}

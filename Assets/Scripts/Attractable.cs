@@ -2,7 +2,10 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System.Linq;
+using UnityEngine.SceneManagement;
 using Unity.VisualScripting;
+using UnityEngine.InputSystem;
+using UnityEditor.SearchService;
 
 public class Attractable : MonoBehaviour
 {
@@ -22,19 +25,29 @@ public class Attractable : MonoBehaviour
     private float count;
     public Vector2 targetPoint = new Vector2(0,0);
     public PlayerController play;
+    public PlayerInput playerInput;
+    keep Keep;
     // Start is called before the first frame update
     void Start()
     {
+        Keep= GetComponentInChildren<keep>();
+        Keep.PlayerPrefab=gameObject;
         mtransform = GetComponent<Transform>();
         mcollider=GetComponent<Collider2D>();
         mrigidbody=GetComponent<Rigidbody2D>();
         play= GetComponent<PlayerController>();
+        playerInput= GetComponent<PlayerInput>();
+        //DontDestroyOnLoad(gameObject);
+        
 
     }
 
     // Update is called once per frame
     void Update()
     {
+        if(SceneManager.GetActiveScene()!=SceneManager.GetSceneByName("start")){
+                playerInput.SwitchCurrentActionMap("basic");
+        }
        changeGravity();
     }
     private void OnCollisionEnter2D(Collision2D other) {
