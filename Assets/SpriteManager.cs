@@ -15,7 +15,7 @@ public class SpriteManager : MonoBehaviour
     private int selectedSkin=0;
     public GameObject playerskin;
     public void Start() {
-        playerskin=GameObject.Find("skin");
+        //playerskin=GameObject.Find("skin");
         s=playerskin.GetComponent<SpriteRenderer>();
     }
     public void nextOption(){
