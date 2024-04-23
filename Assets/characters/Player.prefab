@@ -239,6 +239,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 408281794442734096}
     m_Modifications:
     - target: {fileID: 1489595410683884272, guid: 152d78329098ccd41b8bbd9b07bd84af, type: 3}
+      propertyPath: s
+      value: 
+      objectReference: {fileID: 6374358635102471251}
+    - target: {fileID: 1489595410683884272, guid: 152d78329098ccd41b8bbd9b07bd84af, type: 3}
       propertyPath: playerskin
       value: 
       objectReference: {fileID: 408281794442734105}
@@ -345,15 +349,24 @@ PrefabInstance:
     - target: {fileID: 6047635414113189394, guid: 152d78329098ccd41b8bbd9b07bd84af, type: 3}
       propertyPath: PlayerPrefab
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 408281794442734105}
     - target: {fileID: 8624007331906415092, guid: 152d78329098ccd41b8bbd9b07bd84af, type: 3}
       propertyPath: m_Name
       value: playerCanvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 8624007331906415092, guid: 152d78329098ccd41b8bbd9b07bd84af, type: 3}
+      propertyPath: m_TagString
+      value: selector
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 152d78329098ccd41b8bbd9b07bd84af, type: 3}
 --- !u!224 &4195681852343157327 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5320382882354591302, guid: 152d78329098ccd41b8bbd9b07bd84af, type: 3}
+  m_PrefabInstance: {fileID: 8354109554667549705}
+  m_PrefabAsset: {fileID: 0}
+--- !u!212 &6374358635102471251 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 3141690679749374042, guid: 152d78329098ccd41b8bbd9b07bd84af, type: 3}
   m_PrefabInstance: {fileID: 8354109554667549705}
   m_PrefabAsset: {fileID: 0}

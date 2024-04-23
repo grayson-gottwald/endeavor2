@@ -45,6 +45,7 @@ public class SpriteManager : MonoBehaviour
             keep keepScript = skinGameObject.GetComponent<keep>();
             if (keepScript != null)
             {
+                //skinGameObject.GetComponent<SpriteRenderer>().sprite=skins[selectedSkin];
                 keepScript.transferPlayer();
             }
         //GameObject otherGameObject = GameObject.Find("skin");

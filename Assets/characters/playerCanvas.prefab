@@ -373,6 +373,7 @@ MonoBehaviour:
   m_DefaultActionMap: Selector
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
+  m_PlayerIndex: -1
 --- !u!1 &7589281229198270821
 GameObject:
   m_ObjectHideFlags: 0
@@ -602,6 +603,7 @@ MonoBehaviour:
   m_DefaultActionMap: Selector
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
+  m_PlayerIndex: -1
 --- !u!114 &2242349300249524990
 MonoBehaviour:
   m_ObjectHideFlags: 0

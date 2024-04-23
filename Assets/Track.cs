@@ -14,7 +14,7 @@ public class Track : MonoBehaviour
     void Update()
     {
         // Get the total number of objectToTrack in the scene
-        GameObject[] objects = GameObject.FindGameObjectsWithTag(objectToTrack.tag);
+        GameObject[] objects = GameObject.FindGameObjectsWithTag("selector");
         int totalObjects = objects.Length;
 
         // Calculate the number of rows and columns based on the total number of objects
