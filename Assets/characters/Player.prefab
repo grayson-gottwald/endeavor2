@@ -122,7 +122,6 @@ MonoBehaviour:
   m_DefaultActionMap: Selector
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
-  m_PlayerIndex: -1
 --- !u!114 &7833011841236341715
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -218,7 +217,7 @@ MonoBehaviour:
   numRaycasts: 12
   layerMask:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   boolTag: MyBool
   taggingScript: {fileID: 0}
   tagged: 0
@@ -240,6 +239,10 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1489595410683884272, guid: 152d78329098ccd41b8bbd9b07bd84af, type: 3}
       propertyPath: s
+      value: 
+      objectReference: {fileID: 6374358635102471251}
+    - target: {fileID: 1489595410683884272, guid: 152d78329098ccd41b8bbd9b07bd84af, type: 3}
+      propertyPath: Sk
       value: 
       objectReference: {fileID: 6374358635102471251}
     - target: {fileID: 1489595410683884272, guid: 152d78329098ccd41b8bbd9b07bd84af, type: 3}

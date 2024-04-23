@@ -9,10 +9,10 @@ using UnityEditor.SearchService;
 
 public class Attractable : MonoBehaviour
 {
-    public float raycastDistance = 10f; // Maximum distance of the raycast
+    public float raycastDistance = 0.1f; // Maximum distance of the raycast
     public int numRaycasts = 12; // Number of raycasts to perform
     public LayerMask layerMask; // Layer mask to filter which colliders are considered
-    public string boolTag = "MyBool"; // Tag to check for the boolean value
+    public string boolTag = "Player"; // Tag to check for the boolean value
     public Attractable taggingScript; // Reference to the TaggingScript component
     public bool tagged=false;
     private Vector2 surfaceNormal;
@@ -61,15 +61,18 @@ public class Attractable : MonoBehaviour
             float angle = i * angleStep;
 
             // Calculate the direction of the raycast based on the angle
-            Vector3 direction = Quaternion.Euler(0, angle, 0) * transform.forward;
+            Vector2 direction = Quaternion.Euler(0, 0, angle) * Vector2.right;
 
             // Perform the raycast
-            RaycastHit hit;
-            if (Physics.Raycast(transform.position, direction, out hit, raycastDistance, layerMask))
+            RaycastHit2D hit = Physics2D.Raycast(transform.position, direction, raycastDistance, layerMask);
+            if (hit.collider != null)
             {
+                //Debug.Log("first hit");
                 // Check if the hit object has the desired tag
-                if (hit.collider.CompareTag(boolTag))
+                if (hit.collider.CompareTag("Player"))
                 {
+                    Debug.Log("player hit");
+                    Debug.Log(hit.collider.CompareTag("Player"));
                     // Access the script inside the hit object
                     Attractable script = hit.collider.GetComponent<Attractable>();
 
@@ -77,6 +80,7 @@ public class Attractable : MonoBehaviour
                     Attractable ownScript = GetComponent<Attractable>();
                     if (script != null && ownScript != null && ownScript.tagged)
                     {
+                        Debug.Log("tagged");
                         script.tagged = true;
                         ownScript.tagged = false;
                     }

@@ -25,6 +25,12 @@ public class CharacterTracker : MonoBehaviour
         {
             tagger.Add(players[i].GetComponent<Attractable>().tagged);
         }
+        for (int i = 0; i < players.Count; i++)
+        {
+            if (tagger[i]==true){
+                players[i].transform.position = new Vector3(players[i].transform.position.x, players[i].transform.position.y + 10, players[i].transform.position.z);
+            }
+        }
     }
     public void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
