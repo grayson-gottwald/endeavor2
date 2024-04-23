@@ -27,7 +27,7 @@ public class PlayerSpawner : MonoBehaviour
         for (int i = 0; i < players.Count; i++)
         {
             int randomIndex = Random.Range(0, positions.Count);
-            if (i==2){
+            if (i==1){
                 players[i].GetComponent<Attractable>().tagged=true;
             }
             Transform randomPosition = positions[randomIndex];

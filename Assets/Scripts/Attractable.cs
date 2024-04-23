@@ -9,8 +9,8 @@ using UnityEditor.SearchService;
 
 public class Attractable : MonoBehaviour
 {
-    public float raycastDistance = 0.1f; // Maximum distance of the raycast
-    public int numRaycasts = 12; // Number of raycasts to perform
+    public float raycastDistance = 0.5f; // Maximum distance of the raycast
+    public int numRaycasts = 100; // Number of raycasts to perform
     public LayerMask layerMask; // Layer mask to filter which colliders are considered
     public string boolTag = "Player"; // Tag to check for the boolean value
     public Attractable taggingScript; // Reference to the TaggingScript component
@@ -71,18 +71,21 @@ public class Attractable : MonoBehaviour
                 // Check if the hit object has the desired tag
                 if (hit.collider.CompareTag("Player"))
                 {
-                    Debug.Log("player hit");
-                    Debug.Log(hit.collider.CompareTag("Player"));
-                    // Access the script inside the hit object
-                    Attractable script = hit.collider.GetComponent<Attractable>();
-
-                    // Check if the script is found and its own bool is true
-                    Attractable ownScript = GetComponent<Attractable>();
-                    if (script != null && ownScript != null && ownScript.tagged)
+                    if (hit.collider != GetComponent<Collider2D>())
                     {
-                        Debug.Log("tagged");
-                        script.tagged = true;
-                        ownScript.tagged = false;
+                        Debug.Log("player hit");
+                        Debug.Log(hit.collider.CompareTag("Player"));
+                        // Access the script inside the hit object
+                        Attractable script = hit.collider.GetComponent<Attractable>();
+
+                        // Check if the script is found and its own bool is true
+                        Attractable ownScript = GetComponent<Attractable>();
+                        if (script != null && ownScript != null && ownScript.tagged)
+                        {
+                            Debug.Log("tagged");
+                            script.tagged = true;
+                            ownScript.tagged = false;
+                        }
                     }
                 }
             }
@@ -120,7 +123,7 @@ public class Attractable : MonoBehaviour
         }else if(grounded==false){
             mrigidbody.gravityScale=0;
             mrigidbody.freezeRotation=true;
-            mrigidbody.AddForce(-transform.up, ForceMode2D.Force);
+            mrigidbody.AddForce(-transform.up*2, ForceMode2D.Force);
         }
     }
     void RotateToCenter(){

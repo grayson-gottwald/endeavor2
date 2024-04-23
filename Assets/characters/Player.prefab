@@ -187,7 +187,7 @@ CircleCollider2D:
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
-  m_Radius: 0.41700366
+  m_Radius: 0.5
 --- !u!114 &6974694543027247494
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -213,8 +213,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da0e279317d68f546b0dc510d32dff38, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  raycastDistance: 10
-  numRaycasts: 12
+  raycastDistance: 0.5
+  numRaycasts: 100
   layerMask:
     serializedVersion: 2
     m_Bits: 64

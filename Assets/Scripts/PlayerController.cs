@@ -62,8 +62,8 @@ public class PlayerController : MonoBehaviour
             effect.speed=di*1.5f;
         }else{
             //rb.velocity+=(RotateVector2(inputValue.Get<Vector2>())*200,ForceMode2D.Force);
-           airmove = new Vector2(inputValue.Get<Vector2>().x,0)*0.1f;
-           airmove=RotateVector2(airmove);
+           airmove = inputValue.Get<Vector2>()*0.1f;
+            airmove.y=0;
            rb.velocity+=airmove;
         }
             
