@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
-    public SurfaceEffector2D effect;
+        public SurfaceEffector2D effect;
     private Attractable grounded;
     private PlayerControls input;
     private Vector2 move;

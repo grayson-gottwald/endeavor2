@@ -9,6 +9,12 @@ using UnityEditor.SearchService;
 
 public class Attractable : MonoBehaviour
 {
+    public float raycastDistance = 10f; // Maximum distance of the raycast
+    public int numRaycasts = 12; // Number of raycasts to perform
+    public LayerMask layerMask; // Layer mask to filter which colliders are considered
+    public string boolTag = "MyBool"; // Tag to check for the boolean value
+    public Attractable taggingScript; // Reference to the TaggingScript component
+    public bool tagged=false;
     private Vector2 surfaceNormal;
     public Vector2 gravity;
     //private bool rotateToCenter=true;
@@ -45,6 +51,38 @@ public class Attractable : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        // Calculate the angle between each raycast
+        float angleStep = 360f / numRaycasts;
+
+        // Perform raycasts in a circular pattern around the GameObject
+        for (int i = 0; i < numRaycasts; i++)
+        {
+            // Calculate the angle for this raycast
+            float angle = i * angleStep;
+
+            // Calculate the direction of the raycast based on the angle
+            Vector3 direction = Quaternion.Euler(0, angle, 0) * transform.forward;
+
+            // Perform the raycast
+            RaycastHit hit;
+            if (Physics.Raycast(transform.position, direction, out hit, raycastDistance, layerMask))
+            {
+                // Check if the hit object has the desired tag
+                if (hit.collider.CompareTag(boolTag))
+                {
+                    // Access the script inside the hit object
+                    Attractable script = hit.collider.GetComponent<Attractable>();
+
+                    // Check if the script is found and its own bool is true
+                    Attractable ownScript = GetComponent<Attractable>();
+                    if (script != null && ownScript != null && ownScript.tagged)
+                    {
+                        script.tagged = true;
+                        ownScript.tagged = false;
+                    }
+                }
+            }
+        }
         if(SceneManager.GetActiveScene()!=SceneManager.GetSceneByName("start")){
                 playerInput.SwitchCurrentActionMap("basic");
         }
@@ -88,34 +126,7 @@ public class Attractable : MonoBehaviour
                 float angle = Mathf.Atan2(directionToAttractor.y, directionToAttractor.x) * Mathf.Rad2Deg;
                 Quaternion targetRotation = Quaternion.AngleAxis(angle+90, Vector3.forward);
                 transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, 1);
-                /*
-                RaycastHit2D hit2D;
-                hit2D =Physics2D.Raycast(transform.position, currentAttractor.transform.position, 0,5);
-                Vector2 surfaceNormal = hit2D.normal;
-                Quaternion surfaceRotation = Quaternion.FromToRotation(transform.up, surfaceNormal) * transform.rotation;
-                transform.rotation = surfaceRotation;*/
-                //Debug.Log(surfaceRotation);
-                /*float sinAngle = Mathf.Sin(surfaceRotation.eulerAngles.z * Mathf.Deg2Rad);
-                float angularVelocitySign = Mathf.Sign(mrigidbody.angularVelocity);
-                if (sinAngle > Mathf.PI)
-                {
-                    negative=true;
-                    surfaceRotation = Quaternion.Euler(0, 0, surfaceRotation.eulerAngles.z - 360f);
-                }
-                if (negative){
-                    sameDirection = Mathf.Sign(mrigidbody.angularVelocity) == Mathf.Sign(surfaceRotation.eulerAngles.z-360f);
-                }else{
-                    sameDirection = Mathf.Sign(mrigidbody.angularVelocity) == Mathf.Sign(surfaceRotation.eulerAngles.z);
-                }
                 
-                Debug.Log(sameDirection);
-                Debug.Log(Mathf.Sign(mrigidbody.angularVelocity));
-                Debug.Log(Mathf.Sign(surfaceRotation.eulerAngles.z));
-                if (!sameDirection)
-                {
-                    //transform.rotation = surfaceRotation;
-                    Debug.Log("rotated");
-                }*/
             }
         }
         /*private void FixedUpdate() {
