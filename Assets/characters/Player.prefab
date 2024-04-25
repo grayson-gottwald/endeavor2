@@ -214,7 +214,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   raycastDistance: 0.5
-  numRaycasts: 100
+  numRaycasts: 50
   layerMask:
     serializedVersion: 2
     m_Bits: 64

@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 
 public class CharacterTracker : MonoBehaviour
 {
+    
     public float height=0.9f;
     public List<bool> tagger;
     public List<Transform> positions = new List<Transform>(); // List of positions to assign
