@@ -30,7 +30,7 @@ public class CharacterTracker : MonoBehaviour
         for (int i = 0; i < players.Count; i++)
         {
             tagger[i]=players[i].GetComponent<Attractable>().tagged;
-            Debug.Log(tagger[i]);
+            //Debug.Log(tagger[i]);
             if (tagger[i]==true){
                 transform.position = new Vector3(players[i].transform.position.x, players[i].transform.position.y + height, players[i].transform.position.z);
             }

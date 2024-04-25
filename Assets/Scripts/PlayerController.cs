@@ -58,13 +58,25 @@ public class PlayerController : MonoBehaviour
         float di = inputValue.Get<Vector2>().x;
         moveDirection=inputValue.Get<Vector2>();
         if (grounded.grounded==true){
+            airmove=new Vector2(0,0);
             effect= grounded.currentAttractor.GetComponent<SurfaceEffector2D>();
             effect.speed=di*1.5f;
         }else{
             //rb.velocity+=(RotateVector2(inputValue.Get<Vector2>())*200,ForceMode2D.Force);
-           airmove = inputValue.Get<Vector2>()*0.1f;
-            airmove.y=0;
-           rb.velocity+=airmove;
+            //RotateVector2(airmove);
+            if (inputValue.Get<Vector2>()==new Vector2(0,0)){
+
+            }else{
+                rb.velocity-=airmove;
+            }
+            
+            airmove = inputValue.Get<Vector2>()*10;
+            RotateVector2(airmove);
+            airmove.y=airmove.y/2;
+            airmove.x=airmove.x/2;
+            UndoRotateVector2(airmove);
+            //airmove.y=0;
+            rb.velocity+=airmove;
         }
             
     } 
@@ -88,5 +100,17 @@ public class PlayerController : MonoBehaviour
         return new Vector2(x, y);
     }
     
-    
+    public Vector2 UndoRotateVector2(Vector2 rotatedVector)
+    {
+        float currentRotation = rb.rotation;
+        float radians = currentRotation * Mathf.Deg2Rad;
+        float cosTheta = Mathf.Cos(radians);
+        float sinTheta = Mathf.Sin(radians);
+
+        float x = rotatedVector.x * cosTheta + rotatedVector.y * sinTheta;
+        float y = -rotatedVector.x * sinTheta + rotatedVector.y * cosTheta;
+
+        return new Vector2(x, y);
+    }
+
 }

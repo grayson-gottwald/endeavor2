@@ -123,7 +123,8 @@ public class Attractable : MonoBehaviour
         }else if(grounded==false){
             mrigidbody.gravityScale=0;
             mrigidbody.freezeRotation=true;
-            mrigidbody.AddForce(-transform.up*2, ForceMode2D.Force);
+            mrigidbody.velocity+=new Vector2(-transform.up.x,-transform.up.y)/40;
+            //mrigidbody.AddForce(-transform.up*2, ForceMode2D.Force);
         }
     }
     void RotateToCenter(){
