@@ -51,46 +51,8 @@ public class Attractable : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        give();
-        /*// Calculate the angle between each raycast
-        float angleStep = 360f / numRaycasts;
-
-        // Perform raycasts in a circular pattern around the GameObject
-        for (int i = 0; i < numRaycasts; i++)
-        {
-            // Calculate the angle for this raycast
-            float angle = i * angleStep;
-
-            // Calculate the direction of the raycast based on the angle
-            Vector2 direction = Quaternion.Euler(0, 0, angle) * Vector2.right;
-
-            // Perform the raycast
-            RaycastHit2D hit = Physics2D.Raycast(transform.position, direction, raycastDistance, layerMask);
-            if (hit.collider != null)
-            {
-                //Debug.Log("first hit");
-                // Check if the hit object has the desired tag
-                if (hit.collider.CompareTag("Player"))
-                {
-                    if (hit.collider != GetComponent<Collider2D>())
-                    {
-                        Debug.Log("player hit");
-                        Debug.Log(hit.collider.CompareTag("Player"));
-                        // Access the script inside the hit object
-                        Attractable script = hit.collider.GetComponent<Attractable>();
-
-                        // Check if the script is found and its own bool is true
-                        Attractable ownScript = GetComponent<Attractable>();
-                        if (script != null && ownScript != null && ownScript.tagged)
-                        {
-                            Debug.Log("tagged");
-                            script.tagged = true;
-                            ownScript.tagged = false;
-                        }
-                    }
-                }
-            }
-        }*/
+        //give();
+        
         if(SceneManager.GetActiveScene()!=SceneManager.GetSceneByName("start")){
                 playerInput.SwitchCurrentActionMap("basic");
         }

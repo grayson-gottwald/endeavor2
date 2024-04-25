@@ -46,7 +46,7 @@ public class PlayerController : MonoBehaviour
         }else if(doub==true){
             rb.freezeRotation=false;
             //moveDirection = input.basic.move.ReadValue<Vector2>();
-            Debug.Log(moveDirection);
+            //Debug.Log(moveDirection);
             float targetAngle = Mathf.Atan2(moveDirection.y, moveDirection.x) * Mathf.Rad2Deg;
             transform.rotation = Quaternion.Euler(0, 0, targetAngle+90);
             rb.freezeRotation=true;

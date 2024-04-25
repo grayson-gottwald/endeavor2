@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 
 public class CharacterTracker : MonoBehaviour
 {
+    public float taggingDistance = 0.5f;
     
     public float height=0.9f;
     public List<bool> tagger;
@@ -28,6 +29,29 @@ public class CharacterTracker : MonoBehaviour
         
     }
     private void Update() {
+        foreach (GameObject player in players)
+        {
+            player.transform.position=new Vector3(player.transform.position.x,player.transform.position.y,0);
+            // Check the distance between this player and all other players
+            foreach (GameObject otherPlayer in players)
+            {
+                if (player != otherPlayer) // Avoid checking distance with self
+                {
+                    // Calculate the distance between this player and otherPlayer
+                    float distance = Vector3.Distance(player.transform.position, otherPlayer.transform.position);
+
+                    // If the distance is less than the tagging distance and one of them is tagged
+                    if (distance < taggingDistance && player.GetComponent<Attractable>().tagged)
+                    {
+                        Debug.Log("tagged");
+                        Debug.Log("p1");
+                        // Tag the other player
+                        otherPlayer.GetComponent<Attractable>().tagged=true;
+                        player.GetComponent<Attractable>().tagged=false;
+                        break;
+                    }
+                }
+            }
         for (int i = 0; i < players.Count; i++)
         {
             tagger[i]=players[i].GetComponent<Attractable>().tagged;
@@ -37,10 +61,11 @@ public class CharacterTracker : MonoBehaviour
             }
         }
     }
-    public void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    /*public void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
          
         
-    }
+    }*/
    
+}
 }
