@@ -1,5 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.ExceptionServices;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -33,6 +35,7 @@ public class CharacterTracker : MonoBehaviour
         {
             player.transform.position=new Vector3(player.transform.position.x,player.transform.position.y,0);
             // Check the distance between this player and all other players
+            first:
             foreach (GameObject otherPlayer in players)
             {
                 if (player != otherPlayer) // Avoid checking distance with self
@@ -44,13 +47,18 @@ public class CharacterTracker : MonoBehaviour
                     if (distance < taggingDistance && player.GetComponent<Attractable>().tagged)
                     {
                         Debug.Log("tagged");
-                        Debug.Log("p1");
+                        //Debug.Log("p1");
                         // Tag the other player
                         otherPlayer.GetComponent<Attractable>().tagged=true;
                         player.GetComponent<Attractable>().tagged=false;
-                        break;
+                        goto first;
+                        //br();
                     }
+                    Debug.Log("secondf");
+                    //break;
                 }
+                //break;
+                Debug.Log("firstf");
             }
         for (int i = 0; i < players.Count; i++)
         {
@@ -61,6 +69,7 @@ public class CharacterTracker : MonoBehaviour
             }
         }
     }
+    
     /*public void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
          
