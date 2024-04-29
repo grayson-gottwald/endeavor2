@@ -9,18 +9,25 @@ using UnityEngine.SceneManagement;
 public class CharacterTracker : MonoBehaviour
 {
     public float taggingDistance = 0.5f;
-    
+    public float tagCooldown = 3f;
+    public bool taggable=true;
     public float height=0.9f;
     public List<bool> tagger;
+    public float tim;
+    public float timm;
+    public GameObject ti;
+    public timer GetTimer;
     public List<Transform> positions = new List<Transform>(); // List of positions to assign
     public List<GameObject> players = new List<GameObject>(); // List of game objects with a player tag
 
     void Start()
     {
-        
+        ti= GameObject.FindGameObjectWithTag("timer");
+        GetTimer= ti.GetComponent<timer>();
     }
     private void Update() {
-        //Debug.Log("s");
+        
+        Debug.Log(Time.deltaTime);
         for (int i = 0; i < players.Count; i++)
         {
             
@@ -31,6 +38,8 @@ public class CharacterTracker : MonoBehaviour
             }
         }
         tagg();
+        cooldown();
+        timm=GetTimer.seconds;
 
         
     }
@@ -49,34 +58,51 @@ public class CharacterTracker : MonoBehaviour
         
     }
     public void tagg(){
-        foreach (GameObject player in players)
-        {
-            player.transform.position=new Vector3(player.transform.position.x,player.transform.position.y,0);
-            // Check the distance between this player and all other players
-            //lable first:{
-                foreach (GameObject otherPlayer in players)
-                {
-                    if (player != otherPlayer) // Avoid checking distance with self
+        if (taggable){
+            foreach (GameObject player in players)
+            {
+                player.transform.position=new Vector3(player.transform.position.x,player.transform.position.y,0);
+                // Check the distance between this player and all other players
+                //lable first:{
+                    foreach (GameObject otherPlayer in players)
                     {
-                        // Calculate the distance between this player and otherPlayer
-                        float distance = Vector3.Distance(player.transform.position, otherPlayer.transform.position);
-
-                        // If the distance is less than the tagging distance and one of them is tagged
-                        if (distance < taggingDistance && player.GetComponent<Attractable>().tagged)
+                        if (player != otherPlayer) // Avoid checking distance with self
                         {
+                            // Calculate the distance between this player and otherPlayer
+                            float distance = Vector3.Distance(player.transform.position, otherPlayer.transform.position);
+
+                            // If the distance is less than the tagging distance and one of them is tagged
+                            if (distance < taggingDistance && player.GetComponent<Attractable>().tagged)
+                            {
+                                
+                                otherPlayer.GetComponent<Attractable>().tagged=true;
+                                player.GetComponent<Attractable>().tagged=false;
+                                //tagg();
+                                //cooldown();
+                                tim= GetTimer.seconds;
+                                return;
+                                //br();
+                            }
                             
-                            otherPlayer.GetComponent<Attractable>().tagged=true;
-                            player.GetComponent<Attractable>().tagged=false;
-                            tagg();
-                            //br();
                         }
-                        
+                        //break;
+                        //Debug.Log("firstf");
                     }
-                    //break;
-                    //Debug.Log("firstf");
-                }
+            }
         }
             //}
+    }
+    public void cooldown(){
+        //taggable=false;
+        
+        while ((tim-3)<timm)
+        {
+           taggable=false; 
+        }
+        if ((tim-3)>timm){
+            taggable=true;
+        }
+
     }
             
     
