@@ -8,7 +8,7 @@ public class timer : MonoBehaviour
 {
     // Start is called before the first frame update
     [SerializeField] TextMeshProUGUI timerText;
-    [SerializeField] float timeLeft;
+    public float timeLeft;
     public int minutes;
     public int seconds;
     void Start()

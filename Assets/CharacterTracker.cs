@@ -24,6 +24,7 @@ public class CharacterTracker : MonoBehaviour
     {
         ti= GameObject.FindGameObjectWithTag("timer");
         GetTimer= ti.GetComponent<timer>();
+        tim=GetTimer.timeLeft;
     }
     private void Update() {
         
@@ -39,7 +40,7 @@ public class CharacterTracker : MonoBehaviour
         }
         tagg();
         cooldown();
-        timm=GetTimer.seconds;
+        timm=GetTimer.timeLeft;
 
         
     }
@@ -79,7 +80,7 @@ public class CharacterTracker : MonoBehaviour
                                 player.GetComponent<Attractable>().tagged=false;
                                 //tagg();
                                 //cooldown();
-                                tim= GetTimer.seconds;
+                                tim= GetTimer.timeLeft;
                                 return;
                                 //br();
                             }
@@ -94,13 +95,10 @@ public class CharacterTracker : MonoBehaviour
     }
     public void cooldown(){
         //taggable=false;
-        
-        while ((tim-3)<timm)
-        {
-           taggable=false; 
-        }
         if ((tim-3)>timm){
             taggable=true;
+        }else{
+            taggable=false;
         }
 
     }
