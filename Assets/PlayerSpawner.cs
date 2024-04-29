@@ -4,11 +4,15 @@ using UnityEngine;
 
 public class PlayerSpawner : MonoBehaviour
 {
+    public GameObject charactertrack;
+    public CharacterTracker track;
     public List<Transform> positions = new List<Transform>(); // List of positions to assign
     public List<GameObject> players = new List<GameObject>(); // List of game objects with a player tag
 
     void Start()
     {
+        charactertrack= GameObject.FindGameObjectWithTag("character");
+        track=charactertrack.GetComponent<CharacterTracker>();
         GameObject[] playerObjects = GameObject.FindGameObjectsWithTag("Player");
         foreach (GameObject player in playerObjects)
         {
@@ -29,11 +33,14 @@ public class PlayerSpawner : MonoBehaviour
             int randomIndex = Random.Range(0, positions.Count);
             if (i==1){
                 players[i].GetComponent<Attractable>().tagged=true;
+                Debug.Log("tagged");
             }
             Transform randomPosition = positions[randomIndex];
             players[i].transform.position = randomPosition.position;
             positions.RemoveAt(randomIndex);
         }
+        track.does();
+
     }
 
     // Shuffle a list using Fisher-Yates algorithm

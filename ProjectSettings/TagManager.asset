@@ -7,6 +7,7 @@ TagManager:
   - Ground
   - Skin
   - selector
+  - character
   layers:
   - Default
   - TransparentFX
