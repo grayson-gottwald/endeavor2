@@ -9,6 +9,7 @@ using UnityEngine.SceneManagement;
 public class CharacterTracker : MonoBehaviour
 {
     public float taggingDistance = 0.5f;
+    public float Timescal=0;
     public float tagCooldown = 3f;
     public bool taggable=true;
     public float height=0.9f;
@@ -27,6 +28,7 @@ public class CharacterTracker : MonoBehaviour
         tim=GetTimer.timeLeft;
     }
     private void Update() {
+        //Time.timeScale=Timescal;
         
         Debug.Log(Time.deltaTime);
         for (int i = 0; i < players.Count; i++)
