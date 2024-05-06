@@ -7,7 +7,7 @@ public class powerupSpawner : MonoBehaviour
     public GameObject charactertrack;
     public CharacterTracker track;
     public List<Transform> positions = new List<Transform>(); // List of positions to assign
-    public List<GameObject> players = new List<GameObject>(); // List of game objects with a player tag
+    public List<GameObject> Powerups = new List<GameObject>(); // List of game objects with a player tag
 
     void Start()
     {
