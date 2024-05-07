@@ -9,6 +9,10 @@ using UnityEditor.SearchService;
 
 public class Attractable : MonoBehaviour
 {
+    public bool hasPowerup=false;
+    public SpriteRenderer spriteRender;
+    public float Opacity=0.5f;
+    public string powType="none";
     public float raycastDistance = 0.5f; // Maximum distance of the raycast
     public int numRaycasts = 100; // Number of raycasts to perform
     public LayerMask layerMask; // Layer mask to filter which colliders are considered
@@ -43,6 +47,7 @@ public class Attractable : MonoBehaviour
         mrigidbody=GetComponent<Rigidbody2D>();
         play= GetComponent<PlayerController>();
         playerInput= GetComponent<PlayerInput>();
+        spriteRender=GetComponent<SpriteRenderer>();
         //DontDestroyOnLoad(gameObject);
         
 
@@ -100,6 +105,21 @@ public class Attractable : MonoBehaviour
                 
             }
         }
+    public void UsePowerup(){
+        if(hasPowerup){
+            if (powType=="Invis"){
+            Invisible();
+            }
+        }
+        
+    }
+    public void Invisible(){
+        Color spriteColor= spriteRender.color;
+        if (tagged==false){
+            spriteColor.a=Opacity;
+        }
+        
+    }
     void give(){
         // Calculate the angle between each raycast
         float angleStep = 360f / numRaycasts;

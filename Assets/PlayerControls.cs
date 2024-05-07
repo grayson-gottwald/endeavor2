@@ -44,6 +44,15 @@ public partial class @PlayerControls : IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""PowerUp"",
+                    ""type"": ""Button"",
+                    ""id"": ""9616d913-b77e-42b7-a3db-8d35efa8443c"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -176,6 +185,17 @@ public partial class @PlayerControls : IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""Jump"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""9cf90ff6-e559-4f2d-b658-8e3df59d5d50"",
+                    ""path"": ""<Gamepad>/buttonNorth"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""PowerUp"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -473,6 +493,7 @@ public partial class @PlayerControls : IInputActionCollection2, IDisposable
         m_basic = asset.FindActionMap("basic", throwIfNotFound: true);
         m_basic_move = m_basic.FindAction("move", throwIfNotFound: true);
         m_basic_Jump = m_basic.FindAction("Jump", throwIfNotFound: true);
+        m_basic_PowerUp = m_basic.FindAction("PowerUp", throwIfNotFound: true);
         // Selector
         m_Selector = asset.FindActionMap("Selector", throwIfNotFound: true);
         m_Selector_move = m_Selector.FindAction("move", throwIfNotFound: true);
@@ -538,12 +559,14 @@ public partial class @PlayerControls : IInputActionCollection2, IDisposable
     private IBasicActions m_BasicActionsCallbackInterface;
     private readonly InputAction m_basic_move;
     private readonly InputAction m_basic_Jump;
+    private readonly InputAction m_basic_PowerUp;
     public struct BasicActions
     {
         private @PlayerControls m_Wrapper;
         public BasicActions(@PlayerControls wrapper) { m_Wrapper = wrapper; }
         public InputAction @move => m_Wrapper.m_basic_move;
         public InputAction @Jump => m_Wrapper.m_basic_Jump;
+        public InputAction @PowerUp => m_Wrapper.m_basic_PowerUp;
         public InputActionMap Get() { return m_Wrapper.m_basic; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -559,6 +582,9 @@ public partial class @PlayerControls : IInputActionCollection2, IDisposable
                 @Jump.started -= m_Wrapper.m_BasicActionsCallbackInterface.OnJump;
                 @Jump.performed -= m_Wrapper.m_BasicActionsCallbackInterface.OnJump;
                 @Jump.canceled -= m_Wrapper.m_BasicActionsCallbackInterface.OnJump;
+                @PowerUp.started -= m_Wrapper.m_BasicActionsCallbackInterface.OnPowerUp;
+                @PowerUp.performed -= m_Wrapper.m_BasicActionsCallbackInterface.OnPowerUp;
+                @PowerUp.canceled -= m_Wrapper.m_BasicActionsCallbackInterface.OnPowerUp;
             }
             m_Wrapper.m_BasicActionsCallbackInterface = instance;
             if (instance != null)
@@ -569,6 +595,9 @@ public partial class @PlayerControls : IInputActionCollection2, IDisposable
                 @Jump.started += instance.OnJump;
                 @Jump.performed += instance.OnJump;
                 @Jump.canceled += instance.OnJump;
+                @PowerUp.started += instance.OnPowerUp;
+                @PowerUp.performed += instance.OnPowerUp;
+                @PowerUp.canceled += instance.OnPowerUp;
             }
         }
     }
@@ -627,6 +656,7 @@ public partial class @PlayerControls : IInputActionCollection2, IDisposable
     {
         void OnMove(InputAction.CallbackContext context);
         void OnJump(InputAction.CallbackContext context);
+        void OnPowerUp(InputAction.CallbackContext context);
     }
     public interface ISelectorActions
     {

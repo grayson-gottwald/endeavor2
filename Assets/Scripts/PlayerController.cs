@@ -80,6 +80,9 @@ public class PlayerController : MonoBehaviour
         }
             
     } 
+    private void OnPowerUp(){
+            grounded.UsePowerup();
+    }
     public Vector2 RotateVector2(Vector2 vectorToRotate)
     {
         // Get the current rotation of the Rigidbody
