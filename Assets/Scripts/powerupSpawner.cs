@@ -33,7 +33,7 @@ public class powerupSpawner : MonoBehaviour
             if (GameObject.FindGameObjectsWithTag("PowerUp").Length >= maxPowerups)
             {
                 Debug.Log("Maximum number of power-ups reached.");
-                //yield return new WaitForSeconds(spawnSpeed); // Wait before checking again
+                yield return new WaitForSeconds(spawnSpeed); // Wait before checking again
                 continue; // Skip to the next iteration of the loop
             }
 
