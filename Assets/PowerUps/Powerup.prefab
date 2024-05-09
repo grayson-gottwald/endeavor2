@@ -114,7 +114,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44c8577916c65614ea2b0d516abbcacb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  shrinkScale: 0.3
+  shrinkScale: 0.35
   Invis: {fileID: 21300000, guid: c3afe8ede3267f84f816291b06017032, type: 3}
   attractable: {fileID: 0}
   height: 0.6

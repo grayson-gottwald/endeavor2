@@ -71,7 +71,7 @@ public class Attractable : MonoBehaviour
         //give();
         if (hasPowerup){
             gameObject.layer=7;
-        }else if(hasPowerup==false){
+        }else if(hasPowerup==false&&powUsed==false){
             gameObject.layer=6;
         }
         if (i&&tagged==false){
