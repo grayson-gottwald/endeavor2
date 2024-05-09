@@ -30,7 +30,7 @@ public class CharacterTracker : MonoBehaviour
     private void Update() {
         //Time.timeScale=Timescal;
         
-        Debug.Log(Time.deltaTime);
+        //Debug.Log(Time.deltaTime);
         for (int i = 0; i < players.Count; i++)
         {
             

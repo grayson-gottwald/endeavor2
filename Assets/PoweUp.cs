@@ -6,8 +6,12 @@ public class PoweUp : MonoBehaviour
 {
     private SpriteRenderer sp;
     private GameObject play;
+    public float shrinkScale=0.3f;
+    private Collider2D CC;
+    public Sprite Invis;
     public Attractable attractable;
     public float height=0.5f;
+    public float width=0.5f;
     public bool taken;
     public string po;
     public Dictionary<string, Sprite> spriteDictionary = new Dictionary<string, Sprite>();
@@ -15,26 +19,34 @@ public class PoweUp : MonoBehaviour
     void Start()
     {
         sp=gameObject.GetComponent<SpriteRenderer>();
-        AddSprite("Invis",Resources.Load<Sprite>("Invis"));
+        AddSprite("Invis",Invis);
         SetRandomSprite(sp);
+        CC=gameObject.GetComponent<CircleCollider2D>();
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
         if (taken==true){
-                transform.position = new Vector3(play.transform.position.x, play.transform.position.y + height, play.transform.position.z);
-            }
+                gameObject.transform.localScale=new Vector3(shrinkScale,shrinkScale,shrinkScale);
+                CC.enabled=false;
+                transform.position = new Vector3(play.transform.position.x+width, play.transform.position.y + height, play.transform.position.z);
+        }else{
+            CC.enabled=true;
+        }
     }
     private void OnCollisionEnter2D(Collision2D other) {
         if (other.gameObject.tag=="Player"){
             attractable=other.gameObject.GetComponent<Attractable>();
             if (attractable.hasPowerup==false){
+                taken=true;
                 play=other.gameObject;
                 if (po=="Invis"){
                     attractable.hasPowerup=true;
                     attractable.powType="Invis";
                 }
+            }else{
+                CC.enabled=false;
             }
             
         }

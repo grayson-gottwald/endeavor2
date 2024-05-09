@@ -108,15 +108,19 @@ public class Attractable : MonoBehaviour
     public void UsePowerup(){
         if(hasPowerup){
             if (powType=="Invis"){
-            Invisible();
+                Invisible();
             }
         }
         
     }
     public void Invisible(){
+        Debug.Log("invis");
         Color spriteColor= spriteRender.color;
         if (tagged==false){
             spriteColor.a=Opacity;
+            spriteRender.color=spriteColor;
+        }else if (tagged==true){
+
         }
         
     }
