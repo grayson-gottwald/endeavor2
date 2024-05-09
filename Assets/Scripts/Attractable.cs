@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 using Unity.VisualScripting;
 using UnityEngine.InputSystem;
 using UnityEditor.SearchService;
+using UnityEngine.TextCore.Text;
 
 public class Attractable : MonoBehaviour
 {
@@ -25,13 +26,21 @@ public class Attractable : MonoBehaviour
     public Vector2 gravityDirection;
     public Vector2 rotatePoint;
     public GameObject currentAttractor;
+    public GameObject currentPowup;
     public float gravityStrength= 100;
     private bool negative;
     Transform mtransform;
+    public bool i;
+    public bool powUsed=false;
     Collider2D mcollider;
     private bool sameDirection;
+    public GameObject Tracker;
+
     Rigidbody2D mrigidbody;
+    //Color trackerCol=Tracker.GetComponent<SpriteRenderer>().color;
+    Color spriteColor;
     public bool grounded;
+    public List<GameObject> allPlayers=new List<GameObject>();
     private float count;
     public Vector2 targetPoint = new Vector2(0,0);
     public PlayerController play;
@@ -40,6 +49,7 @@ public class Attractable : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        
         Keep= GetComponentInChildren<keep>();
         Keep.PlayerPrefab=gameObject;
         mtransform = GetComponent<Transform>();
@@ -48,6 +58,7 @@ public class Attractable : MonoBehaviour
         play= GetComponent<PlayerController>();
         playerInput= GetComponent<PlayerInput>();
         spriteRender=GetComponent<SpriteRenderer>();
+
         //DontDestroyOnLoad(gameObject);
         
 
@@ -56,14 +67,29 @@ public class Attractable : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        Tracker=GameObject.FindGameObjectWithTag("character");
         //give();
-        
+        if (hasPowerup){
+            gameObject.layer=7;
+        }else if(hasPowerup==false){
+            gameObject.layer=6;
+        }
+        if (i&&tagged==false){
+            Color trackerCol=Tracker.GetComponent<SpriteRenderer>().color;
+            trackerCol.a=1f;
+            Tracker.GetComponent<SpriteRenderer>().color=trackerCol;
+        }
         if(SceneManager.GetActiveScene()!=SceneManager.GetSceneByName("start")){
                 playerInput.SwitchCurrentActionMap("basic");
         }
        changeGravity();
     }
     private void OnCollisionEnter2D(Collision2D other) {
+        GameObject[] playerObjects = GameObject.FindGameObjectsWithTag("Player");
+        foreach (GameObject player in playerObjects)
+        {
+            allPlayers.Add(player);
+        }
         if (other.gameObject.layer==3){
             currentAttractor=other.gameObject;
             ContactPoint2D contact= other.GetContact(0);
@@ -108,22 +134,74 @@ public class Attractable : MonoBehaviour
     public void UsePowerup(){
         if(hasPowerup){
             if (powType=="Invis"){
+                if (tagged){
+                    foreach (var player in allPlayers)
+                    {
+                        if (player==gameObject){
+
+                        }else if(player!=gameObject){
+                            player.GetComponent<Attractable>().Invisible();
+                        }
+                    }
+                }
+                
                 Invisible();
+                powUsed=true;
+                hasPowerup=false;
             }
         }
         
     }
     public void Invisible(){
         Debug.Log("invis");
-        Color spriteColor= spriteRender.color;
+        spriteColor= spriteRender.color;
+        StartCoroutine(ShowAfterDelay());
         if (tagged==false){
             spriteColor.a=Opacity;
             spriteRender.color=spriteColor;
         }else if (tagged==true){
-
+            if (Tracker==null){
+                Debug.Log("no track");
+            }else{
+                i=true;
+                Color trackerCol=Tracker.GetComponent<SpriteRenderer>().color;
+                trackerCol.a=0f;
+                Tracker.GetComponent<SpriteRenderer>().color=trackerCol;
+                spriteColor.a=Opacity;
+                spriteRender.color=spriteColor;
+            }
         }
         
     }
+    IEnumerator ShowAfterDelay()
+    {
+    // Wait for 10 seconds
+        yield return new WaitForSeconds(10f);
+    
+    // Call the Visible function after the delay
+        powUsed=false;
+        
+        Visible();
+    }
+    void Visible(){
+        if (tagged==false){
+            spriteColor.a=1;
+            spriteRender.color=spriteColor;
+        }else if (tagged==true){
+            
+            if (Tracker==null){
+                Debug.Log("no track");
+            }else{
+                i=false;
+                Color trackerCol=Tracker.GetComponent<SpriteRenderer>().color;
+                trackerCol.a=1f;
+                Tracker.GetComponent<SpriteRenderer>().color=trackerCol;
+                spriteColor.a=1;
+                spriteRender.color=spriteColor;
+            }
+        }
+    }
+
     void give(){
         // Calculate the angle between each raycast
         float angleStep = 360f / numRaycasts;

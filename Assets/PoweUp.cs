@@ -12,12 +12,14 @@ public class PoweUp : MonoBehaviour
     public Attractable attractable;
     public float height=0.5f;
     public float width=0.5f;
+    
     public bool taken;
     public string po;
     public Dictionary<string, Sprite> spriteDictionary = new Dictionary<string, Sprite>();
     // Start is called before the first frame update
     void Start()
     {
+        //Physics2D.IgnoreCollision(CC,otherLayer);
         sp=gameObject.GetComponent<SpriteRenderer>();
         AddSprite("Invis",Invis);
         SetRandomSprite(sp);
@@ -31,8 +33,9 @@ public class PoweUp : MonoBehaviour
                 gameObject.transform.localScale=new Vector3(shrinkScale,shrinkScale,shrinkScale);
                 CC.enabled=false;
                 transform.position = new Vector3(play.transform.position.x+width, play.transform.position.y + height, play.transform.position.z);
-        }else{
-            CC.enabled=true;
+                if (play.GetComponent<Attractable>().powUsed==true){
+                    Destroy(gameObject);
+                }
         }
     }
     private void OnCollisionEnter2D(Collision2D other) {
@@ -45,8 +48,6 @@ public class PoweUp : MonoBehaviour
                     attractable.hasPowerup=true;
                     attractable.powType="Invis";
                 }
-            }else{
-                CC.enabled=false;
             }
             
         }

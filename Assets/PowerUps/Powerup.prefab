@@ -12,9 +12,9 @@ GameObject:
   - component: {fileID: 7053457867203155846}
   - component: {fileID: 5498439303914753833}
   - component: {fileID: 5630251775637252685}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Powerup
-  m_TagString: Untagged
+  m_TagString: PowerUp
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

@@ -122,7 +122,6 @@ MonoBehaviour:
   m_DefaultActionMap: Selector
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
-  m_PlayerIndex: -1
 --- !u!114 &7833011841236341715
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -216,7 +215,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hasPowerup: 0
   spriteRender: {fileID: 0}
-  Opacity: 0.25
+  Opacity: 0.1
   powType: none
   raycastDistance: 0.5
   numRaycasts: 50
@@ -230,8 +229,13 @@ MonoBehaviour:
   gravityDirection: {x: 0, y: 0}
   rotatePoint: {x: 0, y: 0}
   currentAttractor: {fileID: 0}
+  currentPowup: {fileID: 0}
   gravityStrength: 100
+  i: 0
+  powUsed: 0
+  Tracker: {fileID: 0}
   grounded: 0
+  allPlayers: []
   targetPoint: {x: 0, y: 0}
   play: {fileID: 0}
   playerInput: {fileID: 0}

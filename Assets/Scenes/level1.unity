@@ -1126,7 +1126,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a41c1cbb57cecdc44a69cb88b4ae54de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  powerUp: {fileID: 1275223970697614321, guid: 0e6376c9f3b6eb34f9b7b65d5a535421, type: 3}
+  powerUpPrefab: {fileID: 1275223970697614321, guid: 0e6376c9f3b6eb34f9b7b65d5a535421, type: 3}
+  maxPowerups: 5
+  spawnSpeed: 15
   track: {fileID: 0}
   positions:
   - {fileID: 1765171077751304922}
@@ -1746,6 +1748,14 @@ PrefabInstance:
     - target: {fileID: 1275223970697614321, guid: 0e6376c9f3b6eb34f9b7b65d5a535421, type: 3}
       propertyPath: m_Name
       value: Powerup
+      objectReference: {fileID: 0}
+    - target: {fileID: 5498439303914753833, guid: 0e6376c9f3b6eb34f9b7b65d5a535421, type: 3}
+      propertyPath: m_IsTrigger
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5498439303914753833, guid: 0e6376c9f3b6eb34f9b7b65d5a535421, type: 3}
+      propertyPath: m_UsedByEffector
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0e6376c9f3b6eb34f9b7b65d5a535421, type: 3}
