@@ -14,6 +14,7 @@ public class powerupSpawner : MonoBehaviour
 
     private void Start()
     {
+        maxPowerups=GameObject.FindGameObjectsWithTag("Player").Length+1;
         StartCoroutine(SpawnRoutine());
     }
 

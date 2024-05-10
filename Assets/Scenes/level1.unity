@@ -1128,7 +1128,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   powerUpPrefab: {fileID: 1275223970697614321, guid: 0e6376c9f3b6eb34f9b7b65d5a535421, type: 3}
   maxPowerups: 5
-  spawnSpeed: 15
+  spawnSpeed: 20
   track: {fileID: 0}
   positions:
   - {fileID: 1765171077751304922}
