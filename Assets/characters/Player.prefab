@@ -122,6 +122,7 @@ MonoBehaviour:
   m_DefaultActionMap: Selector
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
+  m_PlayerIndex: -1
 --- !u!114 &7833011841236341715
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -215,7 +216,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hasPowerup: 0
   spriteRender: {fileID: 0}
-  Opacity: 0.1
+  Opacity: 0.2
   powType: none
   raycastDistance: 0.5
   numRaycasts: 50
