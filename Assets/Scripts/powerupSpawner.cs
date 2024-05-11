@@ -7,57 +7,93 @@ public class powerupSpawner : MonoBehaviour
     public GameObject powerUpPrefab;
     public int maxPowerups = 5; // Maximum number of power-ups to spawn
     public float spawnSpeed = 15f;
-    public CharacterTracker track;
     public List<Transform> positions = new List<Transform>();
-
+    private Queue<GameObject> powerUpPool = new Queue<GameObject>(); // Object pool for power-ups
     private HashSet<Vector3> spawnedPositions = new HashSet<Vector3>(); // Keep track of spawned positions
 
     private void Start()
     {
-        maxPowerups=GameObject.FindGameObjectsWithTag("Player").Length+1;
+        InitializePool();
         StartCoroutine(SpawnRoutine());
     }
 
-    private IEnumerator SpawnRoutine()
+    private void InitializePool()
     {
-        // Check if there are positions available
-        if (positions.Count == 0)
+        // Instantiate and populate the object pool
+        for (int i = 0; i < maxPowerups; i++)
         {
-            Debug.LogError("No spawn positions available!");
-            yield break;
+            GameObject newPowerUp = Instantiate(powerUpPrefab, transform.position, Quaternion.identity);
+            newPowerUp.SetActive(false); // Deactivate the power-up initially
+            powerUpPool.Enqueue(newPowerUp);
+        }
+    }
+
+    private IEnumerator SpawnRoutine()
+{
+    // Check if there are positions available
+    if (positions.Count == 0)
+    {
+        Debug.LogError("No spawn positions available!");
+        yield break;
+    }
+
+    // Loop indefinitely
+    while (true)
+    {
+        // Wait for the specified spawn speed
+        yield return new WaitForSeconds(spawnSpeed);
+
+        // Get an inactive power-up from the pool
+        GameObject availablePowerUp = GetInactivePowerUp();
+        if (availablePowerUp == null)
+        {
+            Debug.Log("Object pool exhausted.");
+            continue; // Skip to the next iteration of the loop
         }
 
-        // Loop indefinitely
-        while (true)
+        // Get a random position from the list
+        Transform spawnPoint = GetRandomSpawnPoint();
+
+        // Check if the spawn point is already occupied
+        while (spawnedPositions.Contains(spawnPoint.position))
         {
-            // Check if the maximum number of power-ups has been reached
-            if (GameObject.FindGameObjectsWithTag("PowerUp").Length >= maxPowerups)
-            {
-                Debug.Log("Maximum number of power-ups reached.");
-                yield return new WaitForSeconds(spawnSpeed); // Wait before checking again
-                continue; // Skip to the next iteration of the loop
-            }
-
-            // Wait for the specified spawn speed
-            yield return new WaitForSeconds(spawnSpeed);
-
-            // Get a random position from the list
-            int randomIndex = Random.Range(0, positions.Count);
-            Transform spawnPoint = positions[randomIndex];
-
-            // Check if the position has already been spawned
-            while (spawnedPositions.Contains(spawnPoint.position))
-            {
-                // Select a different spawn point
-                randomIndex = (randomIndex + 1) % positions.Count;
-                spawnPoint = positions[randomIndex];
-            }
-
-            // Instantiate the object at the random position
-            Instantiate(powerUpPrefab, spawnPoint.position, Quaternion.identity);
-
-            // Add the spawned position to the HashSet
-            spawnedPositions.Add(spawnPoint.position);
+            // Get another random spawn point
+            spawnPoint = GetRandomSpawnPoint();
         }
+
+        // Set the position of the power-up
+        availablePowerUp.transform.position = spawnPoint.position;
+
+        // Activate the power-up
+        availablePowerUp.SetActive(true);
+
+        // Add the spawned position to the HashSet
+        spawnedPositions.Add(spawnPoint.position);
+    }
+}
+
+private Transform GetRandomSpawnPoint()
+{
+    int randomIndex = Random.Range(0, positions.Count);
+    return positions[randomIndex];
+}
+    private GameObject GetInactivePowerUp()
+    {
+        // Iterate through the pool and return the first inactive power-up
+        foreach (GameObject powerUp in powerUpPool)
+        {
+            if (!powerUp.activeInHierarchy)
+            {
+                return powerUp;
+            }
+        }
+        return null; // If no inactive power-ups are found
+    }
+
+    public void ReturnToPool(GameObject powerUp)
+    {
+        powerUp.SetActive(false);
+        spawnedPositions.Remove(powerUp.transform.position); // Remove from spawned positions
+        powerUpPool.Enqueue(powerUp);
     }
 }

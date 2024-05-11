@@ -5,6 +5,7 @@ using UnityEngine;
 public class PoweUp : MonoBehaviour
 {
     private SpriteRenderer sp;
+    public powerupSpawner powerupSpawner;
     private GameObject play;
     public float shrinkScale=0.3f;
     private Collider2D CC;
@@ -17,15 +18,25 @@ public class PoweUp : MonoBehaviour
     public string po;
     public Dictionary<string, Sprite> spriteDictionary = new Dictionary<string, Sprite>();
     // Start is called before the first frame update
-    void Start()
+    public void Start()
     {
         //Physics2D.IgnoreCollision(CC,otherLayer);
+        powerupSpawner=GameObject.Find("PowerupSpawner").GetComponent<powerupSpawner>();
         sp=gameObject.GetComponent<SpriteRenderer>();
-        AddSprite("Invis",Invis);
-        SetRandomSprite(sp);
+        
+        
         CC=gameObject.GetComponent<CircleCollider2D>();
     }
-
+    private void OnDisable() {
+        gameObject.transform.localScale=new Vector3(1,1,1);
+        taken=false;
+    }
+    private void OnEnable() {
+        sp=gameObject.GetComponent<SpriteRenderer>();
+        CC=gameObject.GetComponent<CircleCollider2D>();
+        AddSprite("Invis",Invis);
+        SetRandomSprite(sp);
+    }
     // Update is called once per frame
     void FixedUpdate()
     {
@@ -34,7 +45,8 @@ public class PoweUp : MonoBehaviour
                 CC.enabled=false;
                 transform.position = new Vector3(play.transform.position.x+width, play.transform.position.y + height, play.transform.position.z);
                 if (play.GetComponent<Attractable>().powUsed==true){
-                    Destroy(gameObject);
+                    powerupSpawner.ReturnToPool(gameObject);
+                    //gameObject.SetActive(false);
                 }
         }
     }

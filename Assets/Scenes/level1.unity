@@ -1129,7 +1129,6 @@ MonoBehaviour:
   powerUpPrefab: {fileID: 1275223970697614321, guid: 0e6376c9f3b6eb34f9b7b65d5a535421, type: 3}
   maxPowerups: 5
   spawnSpeed: 20
-  track: {fileID: 0}
   positions:
   - {fileID: 1765171077751304922}
   - {fileID: 650656696}
@@ -1694,71 +1693,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7334677958826558851, guid: ade6ca9f63893714c86d9cddf4b52b5d, type: 3}
   m_PrefabInstance: {fileID: 3099882373598463369}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &5566343054691124045
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 1023174104016304446, guid: 0e6376c9f3b6eb34f9b7b65d5a535421, type: 3}
-      propertyPath: m_RootOrder
-      value: 20
-      objectReference: {fileID: 0}
-    - target: {fileID: 1023174104016304446, guid: 0e6376c9f3b6eb34f9b7b65d5a535421, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -1.0230718
-      objectReference: {fileID: 0}
-    - target: {fileID: 1023174104016304446, guid: 0e6376c9f3b6eb34f9b7b65d5a535421, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.169053
-      objectReference: {fileID: 0}
-    - target: {fileID: 1023174104016304446, guid: 0e6376c9f3b6eb34f9b7b65d5a535421, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0.027552458
-      objectReference: {fileID: 0}
-    - target: {fileID: 1023174104016304446, guid: 0e6376c9f3b6eb34f9b7b65d5a535421, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1023174104016304446, guid: 0e6376c9f3b6eb34f9b7b65d5a535421, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1023174104016304446, guid: 0e6376c9f3b6eb34f9b7b65d5a535421, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1023174104016304446, guid: 0e6376c9f3b6eb34f9b7b65d5a535421, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1023174104016304446, guid: 0e6376c9f3b6eb34f9b7b65d5a535421, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1023174104016304446, guid: 0e6376c9f3b6eb34f9b7b65d5a535421, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1023174104016304446, guid: 0e6376c9f3b6eb34f9b7b65d5a535421, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1275223970697614321, guid: 0e6376c9f3b6eb34f9b7b65d5a535421, type: 3}
-      propertyPath: m_Name
-      value: Powerup
-      objectReference: {fileID: 0}
-    - target: {fileID: 5498439303914753833, guid: 0e6376c9f3b6eb34f9b7b65d5a535421, type: 3}
-      propertyPath: m_IsTrigger
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5498439303914753833, guid: 0e6376c9f3b6eb34f9b7b65d5a535421, type: 3}
-      propertyPath: m_UsedByEffector
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 0e6376c9f3b6eb34f9b7b65d5a535421, type: 3}
 --- !u!1001 &6634338722032931536
 PrefabInstance:
   m_ObjectHideFlags: 0
