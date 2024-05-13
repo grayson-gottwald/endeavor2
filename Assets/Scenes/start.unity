@@ -619,5 +619,9 @@ PrefabInstance:
       propertyPath: m_Name
       value: Background Music
       objectReference: {fileID: 0}
+    - target: {fileID: 2087320524203123491, guid: abd384a6f4d774a40982eaddfbfff79c, type: 3}
+      propertyPath: m_audioClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 04532a7b7697b694088bc2e092dbbf45, type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: abd384a6f4d774a40982eaddfbfff79c, type: 3}

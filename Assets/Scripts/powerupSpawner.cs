@@ -29,71 +29,87 @@ public class powerupSpawner : MonoBehaviour
     }
 
     private IEnumerator SpawnRoutine()
-{
-    // Check if there are positions available
-    if (positions.Count == 0)
     {
-        Debug.LogError("No spawn positions available!");
-        yield break;
-    }
-
-    // Loop indefinitely
-    while (true)
-    {
-        // Wait for the specified spawn speed
-        yield return new WaitForSeconds(spawnSpeed);
-
-        // Get an inactive power-up from the pool
-        GameObject availablePowerUp = GetInactivePowerUp();
-        if (availablePowerUp == null)
+        // Check if there are positions available
+        if (positions.Count == 0)
         {
-            Debug.Log("Object pool exhausted.");
-            continue; // Skip to the next iteration of the loop
+            Debug.LogError("No spawn positions available!");
+            yield break;
         }
 
-        // Get a random position from the list
-        Transform spawnPoint = GetRandomSpawnPoint();
-
-        // Check if the spawn point is already occupied
-        while (spawnedPositions.Contains(spawnPoint.position))
+        // Loop indefinitely
+        while (true)
         {
-            // Get another random spawn point
-            spawnPoint = GetRandomSpawnPoint();
-        }
+            // Wait for the specified spawn speed
+            yield return new WaitForSeconds(spawnSpeed);
 
-        // Set the position of the power-up
-        availablePowerUp.transform.position = spawnPoint.position;
-
-        // Activate the power-up
-        availablePowerUp.SetActive(true);
-
-        // Add the spawned position to the HashSet
-        spawnedPositions.Add(spawnPoint.position);
-    }
-}
-
-private Transform GetRandomSpawnPoint()
-{
-    int randomIndex = Random.Range(0, positions.Count);
-    return positions[randomIndex];
-}
-    private GameObject GetInactivePowerUp()
-    {
-        // Iterate through the pool and return the first inactive power-up
-        foreach (GameObject powerUp in powerUpPool)
-        {
-            if (!powerUp.activeInHierarchy)
+            // Get an inactive power-up from the pool
+            GameObject availablePowerUp = GetInactivePowerUp();
+            if (availablePowerUp == null)
             {
-                return powerUp;
+                Debug.Log("Object pool exhausted.");
+                continue; // Skip to the next iteration of the loop
             }
+
+            // Get a random position from the list
+            Transform spawnPoint = GetRandomSpawnPoint();
+
+            // Check if the spawn point is already occupied
+            while (spawnedPositions.Contains(spawnPoint.position))
+            {
+                // Get another random spawn point
+                spawnPoint = GetRandomSpawnPoint();
+            }
+
+            // Set the position of the power-up
+            availablePowerUp.transform.position = spawnPoint.position;
+
+            // Activate the power-up
+            availablePowerUp.SetActive(true);
+
+            // Add the spawned position to the HashSet
+            spawnedPositions.Add(spawnPoint.position);
         }
-        return null; // If no inactive power-ups are found
     }
 
+    private Transform GetRandomSpawnPoint()
+    {
+        int randomIndex = Random.Range(0, positions.Count);
+        return positions[randomIndex];
+    }
+        private GameObject GetInactivePowerUp()
+        {
+            // Iterate through the pool and return the first inactive power-up
+            foreach (GameObject powerUp in powerUpPool)
+            {
+                if (!powerUp.activeInHierarchy)
+                {
+                    return powerUp;
+                }
+            }
+            return null; // If no inactive power-ups are found
+        }
+    private void UpdateSpawnedPositions()
+    {
+        // Find all active power-ups in the scene
+        GameObject[] activePowerUps = GameObject.FindGameObjectsWithTag("PowerUp");
+
+        // Iterate over active power-ups and remove their positions from spawnedPositions
+        spawnedPositions.Clear();
+        foreach (GameObject powerUp in activePowerUps)
+        {
+            Vector3 powerUpPosition = powerUp.transform.position;
+            if (powerUp.GetComponent<Attractable>().taken!=true){
+                spawnedPositions.Add(powerUpPosition);
+            }
+            
+        }
+    }
     public void ReturnToPool(GameObject powerUp)
     {
         powerUp.SetActive(false);
         spawnedPositions.Remove(powerUp.transform.position); // Remove from spawned positions
         powerUpPool.Enqueue(powerUp);
+        UpdateSpawnedPositions();
     }
 }
