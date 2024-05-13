@@ -15,6 +15,7 @@ using UnityEditor;
 
 public class PlayerController : MonoBehaviour
 {
+    float slowAmount;
         public SurfaceEffector2D effect;
     private Attractable grounded;
     private PlayerControls input;
@@ -37,6 +38,7 @@ public class PlayerController : MonoBehaviour
     }
     void Start()
     {
+
        input=new PlayerControls();
        grounded =GetComponent<Attractable>();
        rb = GetComponent<Rigidbody2D>();
@@ -46,12 +48,12 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+      slowAmount=grounded.slowAmount;  
     }
     private void OnJump(){
         //Debug.Log("jump");
         if( grounded.grounded==true){
-            rb.AddForce(transform.up*8, ForceMode2D.Impulse);
+            rb.AddForce(transform.up*8*slowAmount, ForceMode2D.Impulse);
             //Debug.Log("jump");
         }else if(doub==true){
             rb.freezeRotation=false;
@@ -70,7 +72,7 @@ public class PlayerController : MonoBehaviour
         if (grounded.grounded==true){
             airmove=new Vector2(0,0);
             effect= grounded.currentAttractor.GetComponent<SurfaceEffector2D>();
-            effect.speed=di*1.5f;
+            effect.speed=di*1.5f*slowAmount;
         }else{
             //rb.velocity+=(RotateVector2(inputValue.Get<Vector2>())*200,ForceMode2D.Force);
             //RotateVector2(airmove);

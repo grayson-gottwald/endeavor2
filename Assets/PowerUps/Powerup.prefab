@@ -114,8 +114,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44c8577916c65614ea2b0d516abbcacb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  powerupSpawner: {fileID: 0}
+  Slow: {fileID: 21300000, guid: 0ddd593d93b42084b9b2127ca7945e99, type: 3}
   shrinkScale: 0.35
-  Invis: {fileID: 21300000, guid: c3afe8ede3267f84f816291b06017032, type: 3}
+  Invis: {fileID: 21300000, guid: f2221f00d63b9c04cb80c50ae9f12eef, type: 3}
   attractable: {fileID: 0}
   height: 0.6
   width: -0.3

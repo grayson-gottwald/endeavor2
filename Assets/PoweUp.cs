@@ -7,6 +7,7 @@ public class PoweUp : MonoBehaviour
     private SpriteRenderer sp;
     public powerupSpawner powerupSpawner;
     private GameObject play;
+    public Sprite Slow;
     public float shrinkScale=0.3f;
     private Collider2D CC;
     public Sprite Invis;
@@ -29,11 +30,13 @@ public class PoweUp : MonoBehaviour
     }
     private void OnDisable() {
         gameObject.transform.localScale=new Vector3(1,1,1);
+        CC.enabled=true;
         taken=false;
     }
     private void OnEnable() {
         sp=gameObject.GetComponent<SpriteRenderer>();
         CC=gameObject.GetComponent<CircleCollider2D>();
+        AddSprite("Slow",Slow);
         AddSprite("Invis",Invis);
         SetRandomSprite(sp);
     }
@@ -59,6 +62,9 @@ public class PoweUp : MonoBehaviour
                 if (po=="Invis"){
                     attractable.hasPowerup=true;
                     attractable.powType="Invis";
+                }else if(po=="Slow"){
+                    attractable.hasPowerup=true;
+                    attractable.powType="Slow";
                 }
             }
             

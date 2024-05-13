@@ -99,7 +99,7 @@ public class powerupSpawner : MonoBehaviour
         foreach (GameObject powerUp in activePowerUps)
         {
             Vector3 powerUpPosition = powerUp.transform.position;
-            if (powerUp.GetComponent<Attractable>().taken!=true){
+            if (powerUp.GetComponent<PoweUp>().taken!=true){
                 spawnedPositions.Add(powerUpPosition);
             }
             

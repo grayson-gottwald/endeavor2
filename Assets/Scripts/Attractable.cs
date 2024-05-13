@@ -7,9 +7,11 @@ using Unity.VisualScripting;
 using UnityEngine.InputSystem;
 using UnityEditor.SearchService;
 using UnityEngine.TextCore.Text;
+using JetBrains.Annotations;
 
 public class Attractable : MonoBehaviour
 {
+    public float slowAmount=1;
     public bool hasPowerup=false;
     public SpriteRenderer spriteRender;
     public float Opacity=0.5f;
@@ -32,6 +34,7 @@ public class Attractable : MonoBehaviour
     Transform mtransform;
     public bool i;
     public bool powUsed=false;
+    public float sloww=0.5f;
     Collider2D mcollider;
     private bool sameDirection;
     public GameObject Tracker;
@@ -112,12 +115,12 @@ public class Attractable : MonoBehaviour
             Vector2 surfaceNormal = hit2D.normal;*/
             gravityDirection = currentAttractor.transform.position - transform.position;
             gravityDirection.Normalize();
-            mrigidbody.AddForce(gravityDirection * 0.5f, ForceMode2D.Force);
+            mrigidbody.AddForce(gravityDirection * 0.5f*slowAmount, ForceMode2D.Force);
             RotateToCenter();
         }else if(grounded==false){
             mrigidbody.gravityScale=0;
             mrigidbody.freezeRotation=true;
-            mrigidbody.velocity+=new Vector2(-transform.up.x,-transform.up.y)/40;
+            mrigidbody.velocity+=new Vector2(-transform.up.x,-transform.up.y)/40*slowAmount;
             //mrigidbody.AddForce(-transform.up*2, ForceMode2D.Force);
         }
     }
@@ -148,9 +151,16 @@ public class Attractable : MonoBehaviour
                 Invisible();
                 powUsed=true;
                 hasPowerup=false;
+            }else if(powType=="Slow"){
+                foreach (var player in allPlayers)
+                {
+                    player.GetComponent<Attractable>().slowMe();
+                }
             }
         }
-        
+    }
+    public void slowMe(){
+        slowAmount=sloww;
     }
     public void Invisible(){
         Debug.Log("invis");
@@ -201,6 +211,20 @@ public class Attractable : MonoBehaviour
             }
         }
     }
+    IEnumerator slow()
+    {
+    // Wait for 10 seconds
+        yield return new WaitForSeconds(10f);
+    
+    // Call the Visible function after the delay
+        powUsed=false;
+        
+        UnSlow();
+    }
+    void UnSlow(){
+        slowAmount=1f;
+    }
+
 
     void give(){
         // Calculate the angle between each raycast
