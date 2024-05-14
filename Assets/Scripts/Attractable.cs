@@ -22,6 +22,7 @@ public class Attractable : MonoBehaviour
     public string boolTag = "Player"; // Tag to check for the boolean value
     public Attractable taggingScript; // Reference to the TaggingScript component
     public bool tagged=false;
+    public GameObject powerupGameObject;
     private Vector2 surfaceNormal;
     public Vector2 gravity;
     //private bool rotateToCenter=true;
@@ -32,6 +33,7 @@ public class Attractable : MonoBehaviour
     public GameObject currentPowup;
     public float gravityStrength= 100;
     private bool negative;
+    public bool Ported;
     Transform mtransform;
     public bool i;
     public bool powUsed=false;
@@ -167,10 +169,22 @@ public class Attractable : MonoBehaviour
                 time();
                 powUsed=true;
                 hasPowerup=false;
-                
-               
-                
+            }else if(powType=="Tele"){
+                place();
             }
+        }
+    }
+    public void place(){
+        if (Ported){
+            gameObject.transform.position=powerupGameObject.transform.position;
+            hasPowerup=false;
+            StartCoroutine(tim());
+            powUsed=true;
+            Ported=false;
+        }else{
+            powerupGameObject.GetComponent<PoweUp>().Ported=true;
+            powerupGameObject.transform.position=gameObject.transform.position;
+            Ported=true;
         }
     }
     public void time(){

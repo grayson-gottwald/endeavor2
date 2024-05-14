@@ -7,12 +7,14 @@ public class PoweUp : MonoBehaviour
     private SpriteRenderer sp;
     public powerupSpawner powerupSpawner;
     private GameObject play;
+    public bool Ported;
     public Sprite Time;
     public Sprite Slow;
     public Sprite Boost;
+    public Sprite Invis;
+    public Sprite Tele;
     public float shrinkScale = 0.3f;
     private Collider2D CC;
-    public Sprite Invis;
     public Attractable attractable;
     public float height = 0.5f;
     public float width = 0.5f;
@@ -31,6 +33,7 @@ public class PoweUp : MonoBehaviour
 
     private void OnDisable()
     {
+        Ported=false;
         gameObject.transform.localScale = new Vector3(1, 1, 1);
         CC.enabled = true;
         taken = false;
@@ -44,15 +47,23 @@ public class PoweUp : MonoBehaviour
         AddSprite("Slow", Slow);
         AddSprite("Invis", Invis);
         AddSprite("Time", Time);
+        AddSprite("Tele",Tele);
         SetRandomSprite(sp);
     }
     void FixedUpdate()
     {
-        if (taken == true)
+        if (taken == true&&Ported==false)
         {
             gameObject.transform.localScale = new Vector3(shrinkScale, shrinkScale, shrinkScale);
             CC.enabled = false;
             transform.position = new Vector3(play.transform.position.x + width, play.transform.position.y + height, play.transform.position.z);
+            if (play.GetComponent<Attractable>().powUsed == true)
+            {
+                powerupSpawner.ReturnToPool(gameObject);
+            }
+        }else if(taken&&Ported){
+            gameObject.transform.localScale=new Vector3(0.5f,0.5f,0.5f);
+            CC.enabled=false;
             if (play.GetComponent<Attractable>().powUsed == true)
             {
                 powerupSpawner.ReturnToPool(gameObject);
@@ -71,6 +82,7 @@ public class PoweUp : MonoBehaviour
                 play = other.gameObject;
                 attractable.hasPowerup = true;
                 attractable.powType = po;
+                attractable.powerupGameObject=gameObject;
             }
         }
     }
