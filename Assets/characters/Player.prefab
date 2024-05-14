@@ -214,6 +214,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da0e279317d68f546b0dc510d32dff38, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  slowAmount: 1
   hasPowerup: 0
   spriteRender: {fileID: 0}
   Opacity: 0.2
@@ -234,6 +235,7 @@ MonoBehaviour:
   gravityStrength: 100
   i: 0
   powUsed: 0
+  sloww: 0.2
   Tracker: {fileID: 0}
   grounded: 0
   allPlayers: []

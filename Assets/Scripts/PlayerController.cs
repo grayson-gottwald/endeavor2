@@ -82,7 +82,7 @@ public class PlayerController : MonoBehaviour
                 rb.velocity-=airmove;
             }
             
-            airmove = inputValue.Get<Vector2>()*10;
+            airmove = inputValue.Get<Vector2>()*10*slowAmount;
             RotateVector2(airmove);
             airmove.y=airmove.y/2;
             airmove.x=airmove.x/2;

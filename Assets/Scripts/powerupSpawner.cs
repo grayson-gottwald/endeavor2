@@ -77,18 +77,20 @@ public class powerupSpawner : MonoBehaviour
         int randomIndex = Random.Range(0, positions.Count);
         return positions[randomIndex];
     }
-        private GameObject GetInactivePowerUp()
+
+    private GameObject GetInactivePowerUp()
+    {
+        // Iterate through the pool and return the first inactive power-up
+        foreach (GameObject powerUp in powerUpPool)
         {
-            // Iterate through the pool and return the first inactive power-up
-            foreach (GameObject powerUp in powerUpPool)
+            if (!powerUp.activeInHierarchy)
             {
-                if (!powerUp.activeInHierarchy)
-                {
-                    return powerUp;
-                }
+                return powerUp;
             }
-            return null; // If no inactive power-ups are found
         }
+        return null; // If no inactive power-ups are found
+    }
+
     private void UpdateSpawnedPositions()
     {
         // Find all active power-ups in the scene
@@ -99,17 +101,35 @@ public class powerupSpawner : MonoBehaviour
         foreach (GameObject powerUp in activePowerUps)
         {
             Vector3 powerUpPosition = powerUp.transform.position;
-            if (powerUp.GetComponent<PoweUp>().taken!=true){
+            if (!powerUp.GetComponent<PoweUp>().taken)
+            {
                 spawnedPositions.Add(powerUpPosition);
             }
-            
         }
     }
+
     public void ReturnToPool(GameObject powerUp)
     {
         powerUp.SetActive(false);
         spawnedPositions.Remove(powerUp.transform.position); // Remove from spawned positions
         powerUpPool.Enqueue(powerUp);
         UpdateSpawnedPositions();
+    }
+
+    public int NumActivePowerUps()
+    {
+        // Find all active power-ups in the scene
+        GameObject[] activePowerUps = GameObject.FindGameObjectsWithTag("PowerUp");
+        return activePowerUps.Length;
+    }
+
+    public string GetRandomActivePowerUpType()
+    {
+        // Find all active power-ups in the scene
+        GameObject[] activePowerUps = GameObject.FindGameObjectsWithTag("PowerUp");
+
+        // Choose a random active power-up and return its type
+        int randomIndex = Random.Range(0, activePowerUps.Length);
+        return activePowerUps[randomIndex].GetComponent<PoweUp>().po;
     }
 }

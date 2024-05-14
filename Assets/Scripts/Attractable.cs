@@ -26,6 +26,7 @@ public class Attractable : MonoBehaviour
     public Vector2 gravity;
     //private bool rotateToCenter=true;
     public Vector2 gravityDirection;
+    public float boostAmount=2;
     public Vector2 rotatePoint;
     public GameObject currentAttractor;
     public GameObject currentPowup;
@@ -147,7 +148,6 @@ public class Attractable : MonoBehaviour
                         }
                     }
                 }
-                
                 Invisible();
                 powUsed=true;
                 hasPowerup=false;
@@ -155,12 +155,48 @@ public class Attractable : MonoBehaviour
                 foreach (var player in allPlayers)
                 {
                     player.GetComponent<Attractable>().slowMe();
+                    slowMe();
                 }
+                powUsed=true;
+                hasPowerup=false;
+            }else if(powType=="Boost"){
+                boost();
+                powUsed=true;
+                hasPowerup=false;
+            }else if(powType=="Time"){
+                time();
+                powUsed=true;
+                hasPowerup=false;
+                
+               
+                
             }
+        }
+    }
+    public void time(){
+        timer timerComponent = GameObject.FindGameObjectWithTag("timer").GetComponent<timer>();
+        if (timerComponent != null)
+        {
+            if (tagged)
+            {
+                timerComponent.timeLeft += 30f;
+            }else{
+                timerComponent.timeLeft-=10;
+            }
+            StartCoroutine(tim());
+            powUsed=false;
         }
     }
     public void slowMe(){
         slowAmount=sloww;
+        Debug.Log("slow");
+        StartCoroutine(slow());
+        
+    }
+    public void boost(){
+        slowAmount=boostAmount;
+        Debug.Log("boost");
+        StartCoroutine(boosted());
     }
     public void Invisible(){
         Debug.Log("invis");
@@ -193,6 +229,15 @@ public class Attractable : MonoBehaviour
         
         Visible();
     }
+    IEnumerator tim()
+    {
+    // Wait for 10 seconds
+        yield return new WaitForSeconds(0.5f);
+    
+    // Call the Visible function after the delay
+        powUsed=false;
+        
+    }
     void Visible(){
         if (tagged==false){
             spriteColor.a=1;
@@ -222,6 +267,19 @@ public class Attractable : MonoBehaviour
         UnSlow();
     }
     void UnSlow(){
+        slowAmount=1f;
+    }
+    IEnumerator boosted()
+    {
+    // Wait for 10 seconds
+        yield return new WaitForSeconds(10f);
+    
+    // Call the Visible function after the delay
+        powUsed=false;
+        
+        UnBoost();
+    }
+    void UnBoost(){
         slowAmount=1f;
     }
 
