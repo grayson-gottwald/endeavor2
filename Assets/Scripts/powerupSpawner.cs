@@ -7,6 +7,7 @@ public class powerupSpawner : MonoBehaviour
     public GameObject powerUpPrefab;
     public int maxPowerups = 5; // Maximum number of power-ups to spawn
     public float spawnSpeed = 15f;
+    //List<GameObject> players=new List<GameObject>();
     public List<Transform> positions = new List<Transform>();
     private Queue<GameObject> powerUpPool = new Queue<GameObject>(); // Object pool for power-ups
     private HashSet<Vector3> spawnedPositions = new HashSet<Vector3>(); // Keep track of spawned positions
@@ -14,6 +15,15 @@ public class powerupSpawner : MonoBehaviour
     private void Start()
     {
         InitializePool();
+        GameObject[] players= GameObject.FindGameObjectsWithTag("Player");
+        int playercount =players.Length;
+        if (playercount<=2){
+            spawnSpeed=20;
+        }else if(playercount==3){
+                spawnSpeed=15;
+        }else{
+            spawnSpeed=10;
+        }
         StartCoroutine(SpawnRoutine());
     }
 
