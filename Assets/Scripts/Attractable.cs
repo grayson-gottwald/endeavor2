@@ -156,9 +156,12 @@ public class Attractable : MonoBehaviour
             }else if(powType=="Slow"){
                 foreach (var player in allPlayers)
                 {
-                    player.GetComponent<Attractable>().slowMe();
-                    slowMe();
+                    if (player!=gameObject){
+                        player.GetComponent<Attractable>().slowMe();
+                    }
+                    
                 }
+                StartCoroutine(fakeSlow());
                 powUsed=true;
                 hasPowerup=false;
             }else if(powType=="Boost"){
@@ -242,6 +245,14 @@ public class Attractable : MonoBehaviour
         powUsed=false;
         
         Visible();
+    }
+    IEnumerator fakeSlow()
+    {
+    // Wait for 10 seconds
+        yield return new WaitForSeconds(10f);
+    
+    // Call the Visible function after the delay
+        powUsed=false;
     }
     IEnumerator tim()
     {

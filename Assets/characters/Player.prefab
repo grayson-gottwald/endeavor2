@@ -227,12 +227,15 @@ MonoBehaviour:
   boolTag: MyBool
   taggingScript: {fileID: 0}
   tagged: 0
+  powerupGameObject: {fileID: 0}
   gravity: {x: 0, y: 0}
   gravityDirection: {x: 0, y: 0}
+  boostAmount: 1.25
   rotatePoint: {x: 0, y: 0}
   currentAttractor: {fileID: 0}
   currentPowup: {fileID: 0}
   gravityStrength: 100
+  Ported: 0
   i: 0
   powUsed: 0
   sloww: 0.2

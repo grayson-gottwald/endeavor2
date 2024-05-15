@@ -38,7 +38,6 @@ public class CharacterTracker : MonoBehaviour
             }
         }
         tagg();
-        StartCoroutine(Cooldown());
         timm = GetTimer.timeLeft;
     }
 
@@ -74,6 +73,7 @@ public class CharacterTracker : MonoBehaviour
                         {
                             otherPlayer.GetComponent<Attractable>().tagged = true;
                             player.GetComponent<Attractable>().tagged = false;
+                            StartCoroutine(Cooldown());
                             tim = GetTimer.timeLeft;
                             return;
                         }
