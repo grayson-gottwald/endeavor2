@@ -122,7 +122,6 @@ MonoBehaviour:
   m_DefaultActionMap: Selector
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
-  m_PlayerIndex: -1
 --- !u!114 &7833011841236341715
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -230,7 +229,7 @@ MonoBehaviour:
   powerupGameObject: {fileID: 0}
   gravity: {x: 0, y: 0}
   gravityDirection: {x: 0, y: 0}
-  boostAmount: 1.25
+  boostAmount: 2
   rotatePoint: {x: 0, y: 0}
   currentAttractor: {fileID: 0}
   currentPowup: {fileID: 0}

@@ -116,11 +116,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   powerupSpawner: {fileID: 0}
   Ported: 0
-  Time: {fileID: 21300000, guid: a7a8383753101094a80c401f826dabbe, type: 3}
-  Slow: {fileID: 21300000, guid: 0ddd593d93b42084b9b2127ca7945e99, type: 3}
-  Boost: {fileID: 21300000, guid: f09da44fa44e6024587df2c27f1637d2, type: 3}
-  Invis: {fileID: 21300000, guid: f2221f00d63b9c04cb80c50ae9f12eef, type: 3}
-  Tele: {fileID: 21300000, guid: 5774d21dfa25204439f91ec52c938bda, type: 3}
+  Time: {fileID: 3286163911610860551, guid: b6ca67abbf50e694eb6f021933ce5746, type: 3}
+  Slow: {fileID: 3286163911610860551, guid: 4ff455d80a07d2a4db9a277ced028f5b, type: 3}
+  Boost: {fileID: 3286163911610860551, guid: dfdeb5b0bbc68d243befdc96bbb07c1e, type: 3}
+  Invis: {fileID: 3286163911610860551, guid: 83efcdbd4bc528948a35aa818349bcc7, type: 3}
+  Tele: {fileID: 3286163911610860551, guid: 93004bebb033de94997a373db5e59113, type: 3}
   shrinkScale: 0.35
   attractable: {fileID: 0}
   height: 0.6
