@@ -216,7 +216,7 @@ MonoBehaviour:
   slowAmount: 1
   hasPowerup: 0
   spriteRender: {fileID: 0}
-  Opacity: 0.2
+  Opacity: 0.1
   powType: none
   raycastDistance: 0.5
   numRaycasts: 50
