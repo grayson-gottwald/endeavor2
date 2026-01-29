@@ -99,7 +99,7 @@ public class Attractable : MonoBehaviour
         if (other.gameObject.layer==3){
             currentAttractor=other.gameObject;
             ContactPoint2D contact= other.GetContact(0);
-            mrigidbody.velocity=Vector2.zero;
+            mrigidbody.linearVelocity=Vector2.zero;
             rotatePoint=contact.point;
             grounded=true;
             play.doub=true;
@@ -123,7 +123,7 @@ public class Attractable : MonoBehaviour
         }else if(grounded==false){
             mrigidbody.gravityScale=0;
             mrigidbody.freezeRotation=true;
-            mrigidbody.velocity+=new Vector2(-transform.up.x,-transform.up.y)/40*slowAmount;
+            mrigidbody.linearVelocity+=new Vector2(-transform.up.x,-transform.up.y)/40*slowAmount;
             //mrigidbody.AddForce(-transform.up*2, ForceMode2D.Force);
         }
     }

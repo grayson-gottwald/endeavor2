@@ -21,13 +21,13 @@ public class screenwrap : MonoBehaviour
         float b=Camera.main.ScreenToWorldPoint(new Vector2(0,0)).y;
         float t= Camera.main.ScreenToWorldPoint(new Vector2(Screen.width,Screen.height)).y;
         //Debug.Log(rb.velocity);
-        if(screenPos.x<=0&& rb.velocity.x<0){
+        if(screenPos.x<=0&& rb.linearVelocity.x<0){
             transform.position=new Vector2(r,transform.position.y);
-        }else if(screenPos.x>=Screen.width&& rb.velocity.x>0){
+        }else if(screenPos.x>=Screen.width&& rb.linearVelocity.x>0){
             transform.position=new Vector2(l,transform.position.y);
-        }else if(screenPos.y>=Screen.height&& rb.velocity.y>0){
+        }else if(screenPos.y>=Screen.height&& rb.linearVelocity.y>0){
             transform.position=new Vector2(transform.position.x,b);
-        }else if(screenPos.y<=0&& rb.velocity.y<0){
+        }else if(screenPos.y<=0&& rb.linearVelocity.y<0){
             transform.position=new Vector2(transform.position.x,t);
         }
     }

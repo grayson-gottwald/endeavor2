@@ -21,8 +21,8 @@ public class VelocityLimit : MonoBehaviour
     void Update()
     {
         slowAmount=attractable.slowAmount;
-        if (rb.velocity.magnitude>maxSpeed*slowAmount){
-           rb.velocity= rb.velocity.normalized*maxSpeed*slowAmount;
+        if (rb.linearVelocity.magnitude>maxSpeed*slowAmount){
+           rb.linearVelocity= rb.linearVelocity.normalized*maxSpeed*slowAmount;
         }
     }
 }

@@ -79,7 +79,7 @@ public class PlayerController : MonoBehaviour
             if (inputValue.Get<Vector2>()==new Vector2(0,0)){
 
             }else{
-                rb.velocity-=airmove;
+                rb.linearVelocity-=airmove;
             }
             
             airmove = inputValue.Get<Vector2>()*10*slowAmount;
@@ -88,7 +88,7 @@ public class PlayerController : MonoBehaviour
             airmove.x=airmove.x/2;
             UndoRotateVector2(airmove);
             //airmove.y=0;
-            rb.velocity+=airmove;
+            rb.linearVelocity+=airmove;
         }
             
     } 
