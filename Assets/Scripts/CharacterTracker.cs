@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VectorGraphics;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class CharacterTracker : MonoBehaviour
 {
@@ -15,12 +17,14 @@ public class CharacterTracker : MonoBehaviour
     public timer GetTimer;
     public List<Transform> positions = new List<Transform>(); // List of positions to assign
     public List<GameObject> players = new List<GameObject>(); // List of game objects with a player tag
+    public List<UnityEngine.SceneManagement.Scene> scenes = new List<UnityEngine.SceneManagement.Scene>();
 
     void Start()
     {
         ti = GameObject.FindGameObjectWithTag("timer");
         GetTimer = ti.GetComponent<timer>();
         tim = GetTimer.timeLeft;
+        //    players[1].GetComponent<Attractable>().tagged=true;
     }
 
     private void Update()
@@ -40,7 +44,19 @@ public class CharacterTracker : MonoBehaviour
         tagg();
         timm = GetTimer.timeLeft;
     }
+    public void initialTag()
+    {
+        players[1].GetComponent<Attractable>().tagged = true;
+    }
+    SceneManager.GetActiveScene()
+    public void OnSceneLoaded()
+    {
+        if (SceneManager.sceneLoaded = scenes)
+        {
 
+        }
+        initialTag();
+    }
     public void does()
     {
         GameObject[] playerObjects = GameObject.FindGameObjectsWithTag("Player");
